@@ -5,7 +5,7 @@ final class PhotobookUITests: XCTestCase {
     private var App: XCUIApplication!
 
     override func setUp() {
-        continueAfterFailure = false
+        continueAfterFailure = true
         XCUIDevice.shared.orientation = .landscapeLeft
         App = XCUIApplication()
         App.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
@@ -21,9 +21,20 @@ final class PhotobookUITests: XCTestCase {
 
     private func El(_ Id: String) -> XCUIElement { App.descendants(matching: .any).matching(identifier: Id).firstMatch }
 
-    private func Drag(_ PhotoId: String, _ Target: XCUICoordinate) {
-        El(PhotoId).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 1.2, thenDragTo: Target, withVelocity: .slow, thenHoldForDuration: 1)
+    /// Zieht ein Foto auf die Seite. Langsame Testrechner brauchen längeres Halten, daher mehrere Versuche.
+    private func DragPhoto(_ PhotoId: String) {
+        for (Attempt, Hold) in [1.2, 2.5, 4.0].enumerated() {
+            El(PhotoId).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: Hold, thenDragTo: PageCenter, withVelocity: .slow, thenHoldForDuration: 1.5)
+            if El("PagePhoto").waitForExistence(timeout: 12) {
+                print("ZIEHEN \(PhotoId): Versuch \(Attempt + 1) erfolgreich")
+                return
+            }
+            print("ZIEHEN \(PhotoId): Versuch \(Attempt + 1) ohne Erfolg")
+        }
+        XCTFail("Ziehen von \(PhotoId) gescheitert")
+        El(PhotoId).tap()
+        _ = El("PagePhoto").waitForExistence(timeout: 30)
     }
 
     private var PageCenter: XCUICoordinate { App.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.47, dy: 0.45)) }
@@ -48,8 +59,7 @@ final class PhotobookUITests: XCTestCase {
         Shot("03-neues-buch")
 
         // Titelseite: Foto ziehen, Titel schreiben
-        Drag("Photo0", PageCenter)
-        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60), "Ziehen auf die Titelseite")
+        DragPhoto("Photo0")
         El("PageText").tap()
         El("PageText").typeText("Unser Sommer 2026")
         sleep(2)
@@ -60,8 +70,7 @@ final class PhotobookUITests: XCTestCase {
         sleep(2)
         Shot("05-leere-seite")
         XCTAssertFalse(El("PagePhoto").exists)
-        Drag("Photo1", PageCenter)
-        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60), "Ziehen auf eine Seite")
+        DragPhoto("Photo1")
         El("PageText").tap()
         El("PageText").typeText("Das ist ein längerer Kommentar zu diesem Foto. Er läuft über mehrere Zeilen, damit man prüfen kann, ob der Umbruch im Editor und im fertigen PDF übereinstimmt.\nNeue Zeile mit äöüß.")
         sleep(2)
