@@ -205,8 +205,8 @@ private struct PageTextView: UIViewRepresentable {
         context.coordinator.OnChange = OnChange
         context.coordinator.OnCaret = OnCaret
         if Field.font != TextFont { Field.font = TextFont }
-        // Während einer Eingabe mit Vorschlägen (markedText) nicht eingreifen
-        if Field.text != Content && Field.markedTextRange == nil { Field.text = Content }
+        // Während der Eingabe ist das Textfeld maßgeblich, sonst könnten bei schnellem Tippen Zeichen verloren gehen
+        if !Field.isFirstResponder && Field.text != Content { Field.text = Content }
     }
 
     final class Coordinator: NSObject, UITextViewDelegate {

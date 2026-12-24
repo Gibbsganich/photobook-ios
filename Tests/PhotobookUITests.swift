@@ -72,7 +72,15 @@ final class PhotobookUITests: XCTestCase {
         XCTAssertFalse(El("PagePhoto").exists)
         DragPhoto("Photo1")
         El("PageText").tap()
-        El("PageText").typeText("Das ist ein längerer Kommentar zu diesem Foto. Er läuft über mehrere Zeilen, damit man prüfen kann, ob der Umbruch im Editor und im fertigen PDF übereinstimmt.\nNeue Zeile mit äöüß.")
+        let Comment = "Das ist ein längerer Kommentar zu diesem Foto. Er läuft über mehrere Zeilen, damit man prüfen kann, ob der Umbruch im Editor und im fertigen PDF übereinstimmt.\nNeue Zeile mit äöüß."
+        El("PageText").typeText(Comment)
+        sleep(2)
+        XCTAssertEqual(El("PageText").value as? String, Comment, "Kein Zeichen darf verloren gehen")
+        // Zweite Probe mit viel Text
+        let More = String(repeating: " Der schnelle braune Fuchs springt über den faulen Hund.", count: 5)
+        El("PageText").typeText(More)
+        sleep(2)
+        XCTAssertEqual(El("PageText").value as? String, Comment + More, "Kein Zeichen darf verloren gehen")
         sleep(2)
         Shot("06-seite-tastatur")
 
