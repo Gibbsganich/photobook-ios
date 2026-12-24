@@ -14,7 +14,7 @@ on:
         description: Rechnertyp
         type: choice
         default: macos-26
-        options: [macos-26, xcode-27]
+        options: [macos-26, macos-15, xcode-27]
 
 jobs:
   testflight:
