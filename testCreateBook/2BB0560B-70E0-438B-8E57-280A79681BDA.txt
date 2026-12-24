@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.gibbsganich.photobook'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"PagePhoto" IN identifiers'
+      ↪︎Find: First Match

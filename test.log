@@ -1,0 +1,1022 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test -project Photobook.xcodeproj -scheme Photobook -destination id=B90DC2CD-68D4-4620-B032-C6E338DF1977 -derivedDataPath build -resultBundlePath testCreateBook.xcresult -parallel-testing-enabled NO "-only-testing:PhotobookUITests/PhotobookUITests/testCreateBook" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+
+Writing result bundle at path:
+	/Users/runner/work/photobook-ios/photobook-ios/testCreateBook.xcresult
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'PhotobookUITests' in project 'Photobook'
+        ➜ Explicit dependency on target 'Photobook' in project 'Photobook'
+    Target 'Photobook' in project 'Photobook' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/photobook-ios/photobook-ios/Sources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: d12dc1196416baf0dc8100e84f9a0abe
+Build description path: /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/XCBuildData/d12dc1196416baf0dc8100e84f9a0abe.xcbuilddata
+CreateBuildDirectory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook-b632c9a7b9439a75b6a1c2bdd95cff39-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook-b632c9a7b9439a75b6a1c2bdd95cff39-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    builtin-create-build-directory /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.hmap (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-non-framework-target-headers.hmap (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/Entitlements-Simulated.plist (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/empty-PhotobookUITests.plist (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/empty-PhotobookUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.hmap (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyStaticMetadataFileList (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyMetadataFileList (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-project-headers.hmap (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-own-target-headers.hmap (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-generated-files.hmap (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-target-headers.hmap (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-non-framework-target-headers.hmap (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_const_extract_protocols.json (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftFileList (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftConstValuesFileList (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.LinkFileList (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-OutputFileMap.json (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/Entitlements-Simulated.plist (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyStaticMetadataFileList (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyMetadataFileList (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-project-headers.hmap (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-own-target-headers.hmap (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-generated-files.hmap (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-target-headers.hmap (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-DebugDylibPath-normal-x86_64.txt (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-DebugDylibInstallName-normal-x86_64.txt (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_const_extract_protocols.json (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftFileList (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftConstValuesFileList (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.LinkFileList (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-OutputFileMap.json (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    write-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-OutputFileMap.json
+
+MkDir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /bin/mkdir -p /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest
+
+MkDir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /bin/mkdir -p /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app
+
+ProcessProductPackaging "" /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.gibbsganich.photobook";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent.der (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /usr/bin/derq query -f xml -i /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent.der --raw
+
+Ld /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/__preview.dylib normal (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -install_name @rpath/Photobook.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/__preview.dylib
+
+MkDir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/unthinned (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /bin/mkdir -p /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /bin/mkdir -p /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/photobook-ios/photobook-ios/Sources/Assets.xcassets (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/photobook-ios/photobook-ios/Sources/Assets.xcassets --compile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region de --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.gibbsganich.photobook --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/PrivacyInfo.xcprivacy /Users/runner/work/photobook-ios/photobook-ios/Sources/PrivacyInfo.xcprivacy (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/photobook-ios/photobook-ios/Sources/PrivacyInfo.xcprivacy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app
+
+CopyStringsFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/de.lproj/InfoPlist.strings /Users/runner/work/photobook-ios/photobook-ios/Sources/de.lproj/InfoPlist.strings (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/de.lproj -- /Users/runner/work/photobook-ios/photobook-ios/Sources/de.lproj/InfoPlist.strings
+/Users/runner/work/photobook-ios/photobook-ios/Sources/de.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Photobook' from project 'Photobook')
+
+CompileAssetCatalogVariant thinned /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app /Users/runner/work/photobook-ios/photobook-ios/Sources/Assets.xcassets (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/photobook-ios/photobook-ios/Sources/Assets.xcassets --compile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPad16,4-A --filter-for-device-os-version 26.2 --development-region de --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Photobook normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Photobook -Onone -enforce-exclusivity\=checked @/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/photobook-ios/photobook-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-generated-files.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-own-target-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-project-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-Swift.h -working-directory /Users/runner/work/photobook-ios/photobook-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Photobook (in target 'Photobook' from project 'Photobook')
+
+EmitSwiftModule normal x86_64 (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 Compiling\ BookListView.swift,\ BookModel.swift,\ BookStore.swift,\ EditorModel.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/BookListView.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/BookModel.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/BookStore.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/EditorModel.swift (in target 'Photobook' from project 'Photobook')
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/BookListView.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/BookModel.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/BookStore.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/EditorModel.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 Compiling\ EditorView.swift,\ ExportView.swift,\ PageCanvasView.swift,\ PageLayout.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/EditorView.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/ExportView.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PageCanvasView.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PageLayout.swift (in target 'Photobook' from project 'Photobook')
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/EditorView.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/ExportView.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PageCanvasView.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PageLayout.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 Compiling\ PhotobookApp.swift,\ ThumbnailView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotobookApp.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/ThumbnailView.swift /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Photobook' from project 'Photobook')
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotobookApp.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/ThumbnailView.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Photobook (in target 'Photobook' from project 'Photobook')
+
+SwiftDriver\ Compilation\ Requirements Photobook normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Photobook -Onone -enforce-exclusivity\=checked @/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/photobook-ios/photobook-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-generated-files.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-own-target-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-project-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-Swift.h -working-directory /Users/runner/work/photobook-ios/photobook-ios -experimental-emit-module-separately -disable-cmo
+
+LinkAssetCatalog /Users/runner/work/photobook-ios/photobook-ios/Sources/Assets.xcassets (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app --plist-output /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/AppIcon76x76@2x~ipad.png (in target 'Photobook' from project 'Photobook')
+note: Emplaced /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Assets.car (in target 'Photobook' from project 'Photobook')
+note: Emplaced /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/AppIcon60x60@2x.png (in target 'Photobook' from project 'Photobook')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/Photobook-Swift.h /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-Swift.h (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-Swift.h -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/Photobook-Swift.h
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftmodule (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftmodule /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftdoc (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftdoc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.abi.json (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.abi.json /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftsourceinfo (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftsourceinfo /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+ProcessInfoPlistFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Info.plist /Users/runner/work/photobook-ios/photobook-ios/Sources/Info.plist (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-infoPlistUtility /Users/runner/work/photobook-ios/photobook-ios/Sources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/assetcatalog_generated_info.plist -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Info.plist
+
+SwiftCompile normal x86_64 Compiling\ PageRenderer.swift,\ PhotoImporter.swift,\ PhotoLibrary.swift,\ PhotoSidebarView.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PageRenderer.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotoImporter.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotoLibrary.swift /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotoSidebarView.swift (in target 'Photobook' from project 'Photobook')
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PageRenderer.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotoImporter.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotoLibrary.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Sources/PhotoSidebarView.swift (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling PhotobookApp.swift, ThumbnailView.swift, GeneratedAssetSymbols.swift (in target 'Photobook' from project 'Photobook')
+
+ProcessProductPackaging "" /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.gibbsganich.photobook.uitests.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.com.gibbsganich.photobook.uitests.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent.der (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /usr/bin/derq query -f xml -i /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent.der --raw
+
+SwiftDriver PhotobookUITests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotobookUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/photobook-ios/photobook-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-generated-files.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-project-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-Swift.h -working-directory /Users/runner/work/photobook-ios/photobook-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal x86_64 Compiling\ PhotobookUITests.swift /Users/runner/work/photobook-ios/photobook-ios/Tests/PhotobookUITests.swift (in target 'PhotobookUITests' from project 'Photobook')
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Tests/PhotobookUITests.swift (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ PhotobookUITests (in target 'PhotobookUITests' from project 'Photobook')
+
+SwiftCompile normal x86_64 /Users/runner/work/photobook-ios/photobook-ios/Tests/PhotobookUITests.swift (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling PageRenderer.swift, PhotoImporter.swift, PhotoLibrary.swift, PhotoSidebarView.swift (in target 'Photobook' from project 'Photobook')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling BookListView.swift, BookModel.swift, BookStore.swift, EditorModel.swift (in target 'Photobook' from project 'Photobook')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling EditorView.swift, ExportView.swift, PageCanvasView.swift, PageLayout.swift (in target 'Photobook' from project 'Photobook')
+
+SwiftDriver\ Compilation Photobook normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Photobook -Onone -enforce-exclusivity\=checked @/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/photobook-ios/photobook-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-generated-files.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-own-target-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-project-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook-Swift.h -working-directory /Users/runner/work/photobook-ios/photobook-ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib normal (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.LinkFileList -install_name @rpath/Photobook.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-ExecutorLinkFileList-normal-x86_64.txt (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    construct-stub-executor-link-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Photobook' from project 'Photobook')
+
+Ld /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook normal (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook-ExecutorLinkFileList-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.app-Simulated.xcent.der /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook
+
+ExtractAppIntentsMetadata (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Photobook --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.gibbsganich.photobook --output /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook --dependency-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook_dependency_info.dat --stringsdata-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftFileList --metadata-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Objects-normal/x86_64/Photobook.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 12:01:27.539 appintentsmetadataprocessor[29871:78576] Starting appintentsmetadataprocessor export
+2026-12-24 12:01:27.585 appintentsmetadataprocessor[29871:78576] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Frameworks --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/PlugIns --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/SystemExtensions --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Info.plist --temp-dir-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/ssu --bundle-id com.gibbsganich.photobook --product-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app --extracted-metadata-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Metadata.appintents --metadata-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/Photobook.build/Photobook.DependencyMetadataFileList --archive-ssu-assets
+2026-12-24 12:01:27.676 appintentsnltrainingprocessor[29890:78622] Parsing options for appintentsnltrainingprocessor
+2026-12-24 12:01:27.681 appintentsnltrainingprocessor[29890:78622] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/Photobook.debug.dylib
+
+CodeSign /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/__preview.dylib (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app/__preview.dylib
+
+CodeSign /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app
+
+RegisterExecutionPolicyException /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app
+
+Validate /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-validationUtility /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app (in target 'Photobook' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /usr/bin/touch -c /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/Photobook.app
+
+ProcessInfoPlistFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Info.plist /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/empty-PhotobookUITests.plist (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-infoPlistUtility /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/empty-PhotobookUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Info.plist
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for PhotobookUITests (in target 'PhotobookUITests' from project 'Photobook')
+
+SwiftDriver\ Compilation\ Requirements PhotobookUITests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotobookUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/photobook-ios/photobook-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-generated-files.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-project-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-Swift.h -working-directory /Users/runner/work/photobook-ios/photobook-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/PhotobookUITests-Swift.h /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-Swift.h (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-Swift.h -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/PhotobookUITests-Swift.h
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftmodule (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftmodule /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftdoc (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftdoc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.abi.json (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.abi.json /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftsourceinfo (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftsourceinfo /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling PhotobookUITests.swift (in target 'PhotobookUITests' from project 'Photobook')
+
+SwiftDriver\ Compilation PhotobookUITests normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PhotobookUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/photobook-ios/photobook-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/photobook-ios/photobook-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-generated-files.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests-project-headers.hmap -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests-Swift.h -working-directory /Users/runner/work/photobook-ios/photobook-ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/PhotobookUITests normal (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.swiftmodule -framework XCTest -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/PhotobookUITests
+
+ExtractAppIntentsMetadata (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name PhotobookUITests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.gibbsganich.photobook.uitests --output /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/PhotobookUITests --dependency-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests_dependency_info.dat --stringsdata-file /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftFileList --metadata-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/Objects-normal/x86_64/PhotobookUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 12:02:01.965 appintentsmetadataprocessor[31626:82523] Starting appintentsmetadataprocessor export
+2026-12-24 12:02:01.971 appintentsmetadataprocessor[31626:82523] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/PhotobookUITests --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Frameworks --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/PlugIns --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/ssu --bundle-id com.gibbsganich.photobook.uitests --product-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest --extracted-metadata-path /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/photobook-ios/photobook-ios/build/Build/Intermediates.noindex/Photobook.build/Debug-iphonesimulator/PhotobookUITests.build/PhotobookUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-24 12:02:02.018 appintentsnltrainingprocessor[31629:82529] Parsing options for appintentsnltrainingprocessor
+2026-12-24 12:02:02.020 appintentsnltrainingprocessor[31629:82529] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /bin/mkdir -p /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PhotobookUITests-Runner (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PhotobookUITests-Runner -extract x86_64
+
+CopyPlistFile /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Info.plist /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME PhotobookUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.gibbsganich.photobook.uitests.xctrunner --macro-expansion TESTPRODUCTNAME PhotobookUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.gibbsganich.photobook.uitests --copy-value UIDeviceFamily /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest/Info.plist --outdir /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PkgInfo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest
+
+CodeSign /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app
+/Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest
+
+Touch /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest (in target 'PhotobookUITests' from project 'Photobook')
+    cd /Users/runner/work/photobook-ios/photobook-ios
+    /usr/bin/touch -c /Users/runner/work/photobook-ios/photobook-ios/build/Build/Products/Debug-iphonesimulator/PhotobookUITests-Runner.app/PlugIns/PhotobookUITests.xctest
+
+2026-12-24 12:03:13.661764+0000 PhotobookUITests-Runner[33676:87552] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-24 12:03:13.674700+0000 PhotobookUITests-Runner[33676:87552] [Default] Running tests...
+2026-12-24 12:03:13.819863+0000 PhotobookUITests-Runner[33676:88093] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 12:03:13.859349+0000 PhotobookUITests-Runner[33676:88092] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-24 12:04:13.643.
+Test Suite 'PhotobookUITests.xctest' started at 2026-12-24 12:04:13.649.
+Test Suite 'PhotobookUITests' started at 2026-12-24 12:04:13.651.
+Test Case '-[PhotobookUITests.PhotobookUITests testCreateBook]' started.
+    t =     0.00s Start Test at 2026-12-24 12:04:13.661
+    t =     1.93s Set Up
+    t =     1.93s     Setting device orientation to Landscape Left
+    t =     1.94s         Device orientation changed to Landscape Left
+    t =     2.11s         Interface orientation changed to Landscape Right
+    t =     5.87s         Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     6.16s         Wait for com.apple.springboard to idle
+    t =     7.48s     Open com.gibbsganich.photobook
+    t =     7.48s         Launch com.gibbsganich.photobook
+    t =    34.05s             Setting up automation session
+    t =    44.16s             Wait for com.gibbsganich.photobook to idle
+    t =    49.18s Waiting 60.0s for "NewBook" Any to exist
+    t =    50.20s     Checking `Expect predicate `existsNoRetry == 1` for object "NewBook" Any`
+    t =    50.20s         Checking existence of `"NewBook" Any`
+    t =    51.39s Added attachment named '01-leer'
+    t =    51.40s Tap "NewBook" Any
+    t =    51.40s     Wait for com.gibbsganich.photobook to idle
+    t =    51.41s     Find the "NewBook" Any
+    t =    51.73s     Check for interrupting elements affecting "NewBook" Button
+    t =    52.02s         Wait for com.apple.springboard to idle
+    t =    52.40s     Synthesize event
+    t =    57.92s     Wait for com.gibbsganich.photobook to idle
+    t =    57.93s Checking existence of `"Photo0" Any`
+    t =    67.40s Waiting 5.0s for Alert (First Match) to exist
+    t =    68.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    68.41s         Checking existence of `Alert (First Match)`
+    t =    68.91s         Capturing element debug description
+    t =    69.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    69.41s         Checking existence of `Alert (First Match)`
+    t =    70.11s         Capturing element debug description
+    t =    70.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    70.41s         Checking existence of `Alert (First Match)`
+    t =    71.07s         Capturing element debug description
+    t =    71.46s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    71.46s         Checking existence of `Alert (First Match)`
+    t =    72.06s         Capturing element debug description
+    t =    72.41s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    72.41s         Checking existence of `Alert (First Match)`
+    t =    72.68s         Capturing element debug description
+    t =    72.68s     Checking existence of `Alert (First Match)`
+    t =    73.38s Collecting debug information to assist test failure triage
+    t =    73.38s     Requesting snapshot of accessibility hierarchy for app with pid 18891
+    t =    73.73s Checking existence of `"Photo0" Any`
+    t =    74.14s Waiting 5.0s for Alert (First Match) to exist
+    t =    75.18s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    75.18s         Checking existence of `Alert (First Match)`
+    t =    75.63s         Capturing element debug description
+    t =    76.15s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    76.15s         Checking existence of `Alert (First Match)`
+    t =    76.65s         Capturing element debug description
+    t =    77.16s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    77.16s         Checking existence of `Alert (First Match)`
+    t =    77.59s         Capturing element debug description
+    t =    78.18s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    78.19s         Checking existence of `Alert (First Match)`
+    t =    78.86s         Capturing element debug description
+    t =    79.14s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    79.15s         Checking existence of `Alert (First Match)`
+    t =    79.45s         Capturing element debug description
+    t =    79.45s     Checking existence of `Alert (First Match)`
+    t =    81.29s Collecting debug information to assist test failure triage
+    t =    81.29s     Requesting snapshot of accessibility hierarchy for app with pid 18891
+    t =    82.51s Checking existence of `"Photo0" Any`
+    t =    86.51s Waiting 5.0s for Alert (First Match) to exist
+    t =    87.59s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    87.59s         Checking existence of `Alert (First Match)`
+    t =    88.08s         Capturing element debug description
+    t =    88.58s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    88.58s         Checking existence of `Alert (First Match)`
+    t =    89.53s         Capturing element debug description
+    t =    90.53s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    90.53s         Checking existence of `Alert (First Match)`
+    t =    91.29s         Capturing element debug description
+    t =    91.51s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    91.52s         Checking existence of `Alert (First Match)`
+    t =    91.79s         Capturing element debug description
+    t =    91.81s     Checking existence of `Alert (First Match)`
+    t =    93.67s Collecting debug information to assist test failure triage
+    t =    93.67s     Requesting snapshot of accessibility hierarchy for app with pid 18891
+    t =    95.86s Checking existence of `"Photo0" Any`
+    t =    99.19s Waiting 5.0s for Alert (First Match) to exist
+    t =   100.20s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   100.20s         Checking existence of `Alert (First Match)`
+    t =   101.72s Added attachment named '02-zugriff'
+    t =   101.72s Tap Button (Element at index 1)
+    t =   101.72s     Wait for com.apple.springboard to idle
+    t =   101.73s     Find the Button (Element at index 1)
+    t =   102.13s     Check for interrupting elements affecting "Allow Full Access" Button
+    t =   102.61s     Synthesize event
+    t =   103.59s     Wait for com.apple.springboard to idle
+    t =   104.38s Waiting 90.0s for "Photo0" Any to exist
+    t =   105.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo0" Any`
+    t =   105.39s         Checking existence of `"Photo0" Any`
+    t =   113.69s Added attachment named '03-neues-buch'
+    t =   113.70s Press "Photo0" Any[0.50, 0.50] for 1.2 seconds, then drag to Window (First Match)[0.47, 0.45] with velocity of 250.00 pixels per second, and then hold for 1.0 seconds 
+    t =   113.70s     Wait for com.gibbsganich.photobook to idle
+    t =   113.71s     Find the "Photo0" Any
+    t =   114.58s     Check for interrupting elements affecting "Photo0" Button
+    t =   117.50s         Wait for com.apple.springboard to idle
+    t =   117.75s     Synthesize event
+    t =   117.75s         Find the "Photo0" Button
+    t =   118.92s         Find the "Photo0" Button
+    t =   120.23s         Find the Window (First Match)
+    t =   120.41s         Find the Window at {{0.0, 0.0}, {1210.0, 834.0}}
+    t =   120.46s         Find the "Photo0" Button
+    t =   125.95s     Wait for com.gibbsganich.photobook to idle
+    t =   125.97s Waiting 60.0s for "PagePhoto" Any to exist
+    t =   127.00s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   127.00s         Checking existence of `"PagePhoto" Any`
+    t =   128.15s         Capturing element debug description
+    t =   128.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   128.98s         Checking existence of `"PagePhoto" Any`
+    t =   130.31s         Capturing element debug description
+    t =   131.00s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   131.00s         Checking existence of `"PagePhoto" Any`
+    t =   132.31s         Capturing element debug description
+    t =   132.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   132.98s         Checking existence of `"PagePhoto" Any`
+    t =   134.06s         Capturing element debug description
+    t =   134.99s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   134.99s         Checking existence of `"PagePhoto" Any`
+    t =   136.28s         Capturing element debug description
+    t =   136.99s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   136.99s         Checking existence of `"PagePhoto" Any`
+    t =   138.62s         Capturing element debug description
+    t =   139.03s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   139.03s         Checking existence of `"PagePhoto" Any`
+    t =   140.12s         Capturing element debug description
+    t =   141.05s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   141.05s         Checking existence of `"PagePhoto" Any`
+    t =   142.45s         Capturing element debug description
+    t =   142.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   142.98s         Checking existence of `"PagePhoto" Any`
+    t =   144.23s         Capturing element debug description
+    t =   145.04s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   145.05s         Checking existence of `"PagePhoto" Any`
+    t =   146.25s         Capturing element debug description
+    t =   146.97s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   146.98s         Checking existence of `"PagePhoto" Any`
+    t =   147.88s         Capturing element debug description
+    t =   147.97s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   147.98s         Checking existence of `"PagePhoto" Any`
+    t =   149.09s         Capturing element debug description
+    t =   149.99s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   150.00s         Checking existence of `"PagePhoto" Any`
+    t =   151.29s         Capturing element debug description
+    t =   151.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   151.98s         Checking existence of `"PagePhoto" Any`
+    t =   153.11s         Capturing element debug description
+    t =   153.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   153.98s         Checking existence of `"PagePhoto" Any`
+    t =   155.22s         Capturing element debug description
+    t =   156.04s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   156.04s         Checking existence of `"PagePhoto" Any`
+    t =   157.23s         Capturing element debug description
+    t =   157.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   157.98s         Checking existence of `"PagePhoto" Any`
+    t =   160.02s         Capturing element debug description
+    t =   161.04s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   161.05s         Checking existence of `"PagePhoto" Any`
+    t =   161.92s         Capturing element debug description
+    t =   161.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   161.98s         Checking existence of `"PagePhoto" Any`
+    t =   163.07s         Capturing element debug description
+    t =   163.99s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   163.99s         Checking existence of `"PagePhoto" Any`
+    t =   165.01s         Capturing element debug description
+    t =   166.04s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   166.04s         Checking existence of `"PagePhoto" Any`
+    t =   167.31s         Capturing element debug description
+    t =   168.01s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   168.01s         Checking existence of `"PagePhoto" Any`
+    t =   169.23s         Capturing element debug description
+    t =   170.04s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   170.04s         Checking existence of `"PagePhoto" Any`
+    t =   171.18s         Capturing element debug description
+    t =   172.02s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   172.02s         Checking existence of `"PagePhoto" Any`
+    t =   173.52s         Capturing element debug description
+    t =   173.98s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   173.98s         Checking existence of `"PagePhoto" Any`
+    t =   174.94s         Capturing element debug description
+    t =   175.04s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   175.04s         Checking existence of `"PagePhoto" Any`
+    t =   176.02s         Capturing element debug description
+    t =   176.97s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   176.98s         Checking existence of `"PagePhoto" Any`
+    t =   178.19s         Capturing element debug description
+    t =   179.03s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   179.04s         Checking existence of `"PagePhoto" Any`
+    t =   180.29s         Capturing element debug description
+    t =   181.00s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   181.00s         Checking existence of `"PagePhoto" Any`
+    t =   182.30s         Capturing element debug description
+    t =   183.02s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   183.02s         Checking existence of `"PagePhoto" Any`
+    t =   184.06s         Capturing element debug description
+    t =   184.99s     Checking `Expect predicate `existsNoRetry == 1` for object "PagePhoto" Any`
+    t =   184.99s         Checking existence of `"PagePhoto" Any`
+    t =   186.22s         Capturing element debug description
+    t =   186.23s     Checking existence of `"PagePhoto" Any`
+    t =   189.23s Collecting debug information to assist test failure triage
+    t =   189.23s     Requesting snapshot of accessibility hierarchy for app with pid 36266
+/Users/runner/work/photobook-ios/photobook-ios/Tests/PhotobookUITests.swift:52: error: -[PhotobookUITests.PhotobookUITests testCreateBook] : XCTAssertTrue failed - Ziehen auf die Titelseite
+    t =   194.95s Tear Down
+Test Case '-[PhotobookUITests.PhotobookUITests testCreateBook]' failed (195.748 seconds).
+Test Suite 'PhotobookUITests' failed at 2026-12-24 12:07:29.407.
+	 Executed 1 test, with 1 failure (0 unexpected) in 195.748 (195.756) seconds
+Test Suite 'PhotobookUITests.xctest' failed at 2026-12-24 12:07:29.410.
+	 Executed 1 test, with 1 failure (0 unexpected) in 195.748 (195.761) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 12:07:29.413.
+	 Executed 1 test, with 1 failure (0 unexpected) in 195.748 (195.770) seconds
+2026-12-24 12:09:33.296 xcodebuild[22680:61006] [MT] IDETestOperationsObserverDebug: 450.708 elapsed -- Testing started completed.
+2026-12-24 12:09:33.297 xcodebuild[22680:61006] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-24 12:09:33.297 xcodebuild[22680:61006] [MT] IDETestOperationsObserverDebug: 450.708 sec, +450.708 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/photobook-ios/photobook-ios/testCreateBook.xcresult
+
+Failing tests:
+	PhotobookUITests.testCreateBook()
+
+** TEST FAILED **
+
+Testing started
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test -project Photobook.xcodeproj -scheme Photobook -destination id=B90DC2CD-68D4-4620-B032-C6E338DF1977 -derivedDataPath build -resultBundlePath testReopenBook.xcresult -parallel-testing-enabled NO "-only-testing:PhotobookUITests/PhotobookUITests/testReopenBook" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+
+Writing result bundle at path:
+	/Users/runner/work/photobook-ios/photobook-ios/testReopenBook.xcresult
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'PhotobookUITests' in project 'Photobook'
+        ➜ Explicit dependency on target 'Photobook' in project 'Photobook'
+    Target 'Photobook' in project 'Photobook' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/photobook-ios/photobook-ios/Photobook.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/photobook-ios/photobook-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+2026-12-24 12:10:20.105854+0000 PhotobookUITests-Runner[49020:126753] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-24 12:10:20.114836+0000 PhotobookUITests-Runner[49020:126753] [Default] Running tests...
+2026-12-24 12:10:21.153001+0000 PhotobookUITests-Runner[49020:126956] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Landscape Right
+Test Suite 'Selected tests' started at 2026-12-24 12:10:25.362.
+Test Suite 'PhotobookUITests.xctest' started at 2026-12-24 12:10:25.365.
+Test Suite 'PhotobookUITests' started at 2026-12-24 12:10:25.371.
+Test Case '-[PhotobookUITests.PhotobookUITests testReopenBook]' started.
+    t =     0.01s Start Test at 2026-12-24 12:10:25.388
+    t =     0.08s Set Up
+    t =     0.11s     Setting device orientation to Landscape Left
+    t =     0.36s         Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     0.39s         Wait for com.apple.springboard to idle
+    t =     0.45s     Open com.gibbsganich.photobook
+    t =     0.47s         Launch com.gibbsganich.photobook
+2026-12-24 12:10:26.014190+0000 PhotobookUITests-Runner[49020:127242] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =     7.57s             Setting up automation session
+    t =    12.20s             Wait for com.gibbsganich.photobook to idle
+    t =    16.62s Waiting 60.0s for "Bearbeiten" Button to exist
+    t =    17.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Bearbeiten" Button`
+    t =    17.66s         Checking existence of `"Bearbeiten" Button`
+    t =    20.32s Added attachment named '20-startseite'
+    t =    20.32s Tap "Bearbeiten" Button
+    t =    20.32s     Wait for com.gibbsganich.photobook to idle
+    t =    20.33s     Find the "Bearbeiten" Button
+    t =    20.50s     Check for interrupting elements affecting "pencil" Button
+    t =    20.58s         Wait for com.apple.springboard to idle
+    t =    20.72s Ignoring failure to get hierarchy for remote element in process 39064 (Error getting main window kAXErrorServerNotFound)
+    t =    20.72s Ignoring failure to get hierarchy for remote element in process 39064 (Error getting main window kAXErrorServerNotFound)
+    t =    20.74s     Synthesize event
+    t =    21.08s     Wait for com.gibbsganich.photobook to idle
+    t =    22.96s Waiting 60.0s for "Page3" Any to exist
+    t =    24.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    24.01s         Checking existence of `"Page3" Any`
+    t =    25.92s         Capturing element debug description
+    t =    25.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    26.00s         Checking existence of `"Page3" Any`
+    t =    27.81s         Capturing element debug description
+    t =    27.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    27.99s         Checking existence of `"Page3" Any`
+    t =    29.33s         Capturing element debug description
+    t =    30.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    30.02s         Checking existence of `"Page3" Any`
+    t =    31.59s         Capturing element debug description
+    t =    31.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    31.99s         Checking existence of `"Page3" Any`
+    t =    33.35s         Capturing element debug description
+    t =    33.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    33.97s         Checking existence of `"Page3" Any`
+    t =    35.11s         Capturing element debug description
+    t =    36.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    36.01s         Checking existence of `"Page3" Any`
+    t =    37.10s         Capturing element debug description
+    t =    37.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    37.99s         Checking existence of `"Page3" Any`
+    t =    39.18s         Capturing element debug description
+    t =    39.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    39.99s         Checking existence of `"Page3" Any`
+    t =    41.41s         Capturing element debug description
+    t =    42.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    42.01s         Checking existence of `"Page3" Any`
+    t =    43.11s         Capturing element debug description
+    t =    43.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    43.99s         Checking existence of `"Page3" Any`
+    t =    45.99s         Capturing element debug description
+    t =    47.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    47.01s         Checking existence of `"Page3" Any`
+    t =    48.58s         Capturing element debug description
+    t =    48.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    48.99s         Checking existence of `"Page3" Any`
+    t =    50.47s         Capturing element debug description
+    t =    50.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    50.97s         Checking existence of `"Page3" Any`
+    t =    52.24s         Capturing element debug description
+    t =    52.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    52.99s         Checking existence of `"Page3" Any`
+    t =    54.30s         Capturing element debug description
+    t =    54.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    54.99s         Checking existence of `"Page3" Any`
+    t =    56.27s         Capturing element debug description
+    t =    56.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    56.99s         Checking existence of `"Page3" Any`
+    t =    58.12s         Capturing element debug description
+    t =    59.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    59.03s         Checking existence of `"Page3" Any`
+    t =    60.48s         Capturing element debug description
+    t =    60.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    60.99s         Checking existence of `"Page3" Any`
+    t =    62.59s         Capturing element debug description
+    t =    62.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    62.99s         Checking existence of `"Page3" Any`
+    t =    64.33s         Capturing element debug description
+    t =    65.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    65.06s         Checking existence of `"Page3" Any`
+    t =    66.50s         Capturing element debug description
+    t =    66.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    66.99s         Checking existence of `"Page3" Any`
+    t =    68.09s         Capturing element debug description
+    t =    69.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    69.01s         Checking existence of `"Page3" Any`
+    t =    70.30s         Capturing element debug description
+    t =    71.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    71.02s         Checking existence of `"Page3" Any`
+    t =    72.41s         Capturing element debug description
+    t =    73.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    73.03s         Checking existence of `"Page3" Any`
+    t =    74.29s         Capturing element debug description
+    t =    74.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    74.99s         Checking existence of `"Page3" Any`
+    t =    76.39s         Capturing element debug description
+    t =    76.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    76.99s         Checking existence of `"Page3" Any`
+    t =    78.20s         Capturing element debug description
+    t =    78.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    78.99s         Checking existence of `"Page3" Any`
+    t =    80.23s         Capturing element debug description
+    t =    81.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    81.06s         Checking existence of `"Page3" Any`
+    t =    82.04s         Capturing element debug description
+    t =    82.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Page3" Any`
+    t =    82.99s         Checking existence of `"Page3" Any`
+    t =    83.24s         Capturing element debug description
+    t =    83.25s     Checking existence of `"Page3" Any`
+    t =    86.41s Collecting debug information to assist test failure triage
+    t =    86.42s     Requesting snapshot of accessibility hierarchy for app with pid 49677
+/Users/runner/work/photobook-ios/photobook-ios/Tests/PhotobookUITests.swift:106: error: -[PhotobookUITests.PhotobookUITests testReopenBook] : XCTAssertTrue failed
+    t =    89.44s Tear Down
+Test Case '-[PhotobookUITests.PhotobookUITests testReopenBook]' failed (91.574 seconds).
+Test Suite 'PhotobookUITests' failed at 2026-12-24 12:11:56.950.
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.574 (91.579) seconds
+Test Suite 'PhotobookUITests.xctest' failed at 2026-12-24 12:11:56.952.
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.574 (91.588) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 12:11:56.954.
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.574 (91.593) seconds
+2026-12-24 12:14:01.480 xcodebuild[48236:124681] [MT] IDETestOperationsObserverDebug: 233.386 elapsed -- Testing started completed.
+2026-12-24 12:14:01.481 xcodebuild[48236:124681] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 12:14:01.481 xcodebuild[48236:124681] [MT] IDETestOperationsObserverDebug: 233.386 sec, +233.386 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/photobook-ios/photobook-ios/testReopenBook.xcresult
+
+Failing tests:
+	PhotobookUITests.testReopenBook()
+
+** TEST FAILED **
+
+Testing started

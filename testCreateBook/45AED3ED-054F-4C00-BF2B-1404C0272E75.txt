@@ -1,0 +1,79 @@
+Application, 0x10de46340, pid: 36266, label: 'Photobook' <App element pid: 36266>
+  Window (Main), 0x10de49a20, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4413961536.3>
+    Other, 0x10de4b290, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4416681152.4>
+      Other, 0x10de4b3b0, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4414568736.5>
+        Other, 0x10de4b4d0, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4414627408.6>
+          Other, 0x10de4b140, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4415683168.7>
+            Other, 0x10de3aa40, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4413591056.8>
+              Other, 0x10de4b890, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4414726048.9>
+                NavigationBar, 0x10de4b9b0, {{0.0, 32.0}, {1210.0, 50.0}}, identifier: 'Ohne Titel' <AX element pid: 36266, elementOrHash.elementID: 4416646960.10>
+                  Button, 0x10de4bad0, {{0.0, 35.0}, {122.5, 44.0}}, identifier: 'BackButton', label: 'Fotobücher' <AX element pid: 36266, elementOrHash.elementID: 105553140842240.22>
+                  StaticText, 0x10de4bbf0, {{564.5, 47.0}, {81.5, 20.5}}, label: 'Ohne Titel' <AX element pid: 36266, elementOrHash.elementID: 4414280064.23>
+                  Button, 0x10de4bd10, {{1095.5, 35.0}, {45.0, 44.0}}, identifier: 'CreatePdf', label: 'PDF erstellen' <AX element pid: 36266, elementOrHash.elementID: 4416853216.24>
+                  Button, 0x10de4be30, {{1148.5, 35.0}, {49.5, 44.0}}, label: 'Fotoleiste' <AX element pid: 36266, elementOrHash.elementID: 4417005760.25>
+                Other, 0x10de4bf50, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4414726496.11>
+                  Other, 0x10de4c070, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4416794848.14>
+                    Other, 0x10de4c190, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4414130032.26>
+                      Other, 0x10de4c2b0, {{0.0, 0.0}, {1210.0, 834.0}} <AX element pid: 36266, elementOrHash.elementID: 4414838912.27>
+                        Button, 0x10de4c3d0, {{12.0, 94.0}, {152.0, 34.5}}, identifier: 'AddPage', label: 'Neue Seite' <AX element pid: 36266, elementOrHash.elementID: 4415018880.28>
+                          Image, 0x10de4c4f0, {{35.5, 104.0}, {14.0, 14.0}}, identifier: 'plus', label: 'Hinzufügen' <AX element pid: 36266, elementOrHash.elementID: 4414907568.37>
+                          StaticText, 0x10de4c610, {{12.0, 94.0}, {152.0, 34.5}}, label: 'Neue Seite' <AX element pid: 36266, elementOrHash.elementID: 4414893440.38>
+                        CollectionView, 0x10de4c730, {{0.0, 141.0}, {176.0, 607.5}} <AX element pid: 36266, elementOrHash.elementID: 4421855232.29>
+                          Other, 0x10de4c850, {{0.0, -1288.0}, {176.0, 3060.0}} <AX element pid: 36266, elementOrHash.elementID: 4414260144.39>
+                          Cell, 0x10de4c970, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4446837760.40>
+                            Other, 0x10de4ca90, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4414228112.44>
+                              Other, 0x10de4cbb0, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4416941152.49>
+                                Other, 0x10de4ccd0, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4415932112.51>
+                            Other, 0x10de4cdf0, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4415908336.45>
+                              Other, 0x10de4cf10, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4421312000.50>
+                                Other, 0x10de4d030, {{0.0, 141.0}, {176.0, 202.0}} <AX element pid: 36266, elementOrHash.elementID: 4415938512.52>
+                                  Button, 0x10de4d150, {{0.0, 141.0}, {176.0, 202.0}}, identifier: 'Page0', label: 'Titelseite' <AX element pid: 36266, elementOrHash.elementID: 4415017328.54>
+                                    Image, 0x10de4d270, {{30.0, 150.0}, {116.0, 164.5}} <AX element pid: 36266, elementOrHash.elementID: 4414910672.55>
+                                    StaticText, 0x10de4d390, {{8.0, 147.0}, {160.0, 190.0}}, label: 'Titelseite' <AX element pid: 36266, elementOrHash.elementID: 4415938080.53>
+                          Other, 0x10de4d4b0, {{143.0, 141.0}, {30.0, 607.5}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 36266, elementOrHash.elementID: 4416958928.41>
+                            Other, 0x10de4d5d0, {{170.0, 656.5}, {3.0, 196.0}} <AX element pid: 36266, elementOrHash.elementID: 4416959904.46>
+                          Other, 0x10de4d6f0, {{143.0, 141.0}, {30.0, 607.5}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 36266, elementOrHash.elementID: 4416958928.41>
+                            Other, 0x10de4d810, {{170.0, 656.5}, {3.0, 196.0}} <AX element pid: 36266, elementOrHash.elementID: 4416959904.46>
+                        Button, 0x10de4d930, {{12.0, 761.0}, {42.0, 36.0}}, identifier: 'arrow.up', label: 'Seite nach oben', Disabled <AX element pid: 36266, elementOrHash.elementID: 4414902304.30>
+                        Button, 0x10de4da50, {{67.0, 761.0}, {42.0, 36.0}}, identifier: 'arrow.down', label: 'Seite nach unten', Disabled <AX element pid: 36266, elementOrHash.elementID: 4414896288.31>
+                        Button, 0x10de4db70, {{122.0, 761.0}, {42.0, 36.0}}, identifier: 'trash', label: 'Seite löschen', Disabled <AX element pid: 36266, elementOrHash.elementID: 4414590784.32>
+                        Image, 0x10de4dc90, {{545.0, 410.5}, {57.5, 42.5}}, identifier: 'photo.badge.plus', label: 'photo.badge.plus' <AX element pid: 36266, elementOrHash.elementID: 4414828016.33>
+                        StaticText, 0x10de4ddb0, {{390.8, 465.2}, {354.5, 18.0}}, label: 'Foto von rechts hierher ziehen oder rechts antippen' <AX element pid: 36266, elementOrHash.elementID: 4414819536.34>
+                        StaticText, 0x10de4ded0, {{472.2, 631.5}, {191.5, 35.5}}, label: 'Titel eingeben' <AX element pid: 36266, elementOrHash.elementID: 4414750000.35>
+                        TextView, 0x10de4dff0, {{348.5, 631.5}, {439.0, 134.5}}, identifier: 'PageText' <AX element pid: 36266, elementOrHash.elementID: 4438570496.36>
+                          Other, 0x10de4e110, {{754.5, 631.5}, {30.0, 134.5}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 36266, elementOrHash.elementID: 4415918080.42>
+                            Other, 0x10de4e230, {{781.5, 748.0}, {3.0, 36.0}} <AX element pid: 36266, elementOrHash.elementID: 4415918544.47>
+                          Other, 0x10de4e350, {{348.5, 733.0}, {439.0, 30.0}}, label: 'Horizontaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 36266, elementOrHash.elementID: 4415905984.43>
+                            Other, 0x10de4e470, {{351.5, 760.0}, {502.0, 3.0}} <AX element pid: 36266, elementOrHash.elementID: 4415894224.48>
+                        Button, 0x10de4e590, {{960.0, 82.0}, {250.0, 44.5}}, identifier: 'AlbumMenu', label: 'Alle Fotos' <AX element pid: 36266, elementOrHash.elementID: 4416046464.56>
+                          Button, 0x10de4e6b0, {{960.0, 82.0}, {250.0, 44.5}} <AX element pid: 36266, elementOrHash.elementID: 4417015744.58>
+                            Other, 0x10de4e7d0, {{960.0, 82.0}, {250.0, 44.5}} <AX element pid: 36266, elementOrHash.elementID: 4416045680.61>
+                              StaticText, 0x10de4e8f0, {{1036.0, 94.0}, {79.0, 20.5}}, label: 'Alle Fotos' <AX element pid: 36266, elementOrHash.elementID: 4416034176.64>
+                              Image, 0x10de4ea10, {{1121.5, 101.0}, {11.0, 6.5}}, identifier: 'chevron.down', label: 'Runter' <AX element pid: 36266, elementOrHash.elementID: 4416044896.65>
+                        ScrollView, 0x10de4eb30, {{960.0, 127.0}, {250.0, 707.0}} <AX element pid: 36266, elementOrHash.elementID: 4446814208.57>
+                          Other, 0x10de4ec50, {{960.0, 127.0}, {250.0, 621.0}} <AX element pid: 36266, elementOrHash.elementID: 4417060560.59>
+                            Other, 0x10de4ed70, {{963.0, 130.0}, {244.0, 614.5}} <AX element pid: 36266, elementOrHash.elementID: 4414837904.62>
+                              Button, 0x10de4ee90, {{963.0, 130.0}, {120.5, 120.5}}, identifier: 'Photo0', label: 'Foto 1' <AX element pid: 36266, elementOrHash.elementID: 4414433152.66>
+                                Image, 0x10de4efb0, {{963.0, 130.0}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414126880.78>
+                              Button, 0x10de4f0d0, {{1086.5, 130.0}, {120.5, 120.5}}, identifier: 'Photo1', label: 'Foto 2' <AX element pid: 36266, elementOrHash.elementID: 4416049760.67>
+                                Image, 0x10de4f1f0, {{1086.5, 130.0}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414372464.79>
+                              Button, 0x10de4f310, {{963.0, 253.5}, {120.5, 120.5}}, identifier: 'Photo2', label: 'Foto 3' <AX element pid: 36266, elementOrHash.elementID: 4416052000.68>
+                                Image, 0x10de4f430, {{963.0, 253.5}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414416832.80>
+                              Button, 0x10de4f550, {{1086.5, 253.5}, {120.5, 120.5}}, identifier: 'Photo3', label: 'Foto 4' <AX element pid: 36266, elementOrHash.elementID: 4416054240.69>
+                                Image, 0x10de4f670, {{1086.5, 253.5}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414447584.81>
+                              Button, 0x10de4f790, {{963.0, 377.0}, {120.5, 120.5}}, identifier: 'Photo4', label: 'Foto 5' <AX element pid: 36266, elementOrHash.elementID: 4416056480.70>
+                                Image, 0x10de4f8b0, {{963.0, 377.0}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414448016.82>
+                              Button, 0x10de4f9d0, {{1086.5, 377.0}, {120.5, 120.5}}, identifier: 'Photo5', label: 'Foto 6' <AX element pid: 36266, elementOrHash.elementID: 4416058720.71>
+                                Image, 0x10de4faf0, {{1086.5, 377.0}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414448448.83>
+                              Button, 0x10de4fc10, {{963.0, 500.5}, {120.5, 120.5}}, identifier: 'Photo6', label: 'Foto 7' <AX element pid: 36266, elementOrHash.elementID: 4416060960.72>
+                                Image, 0x10de4fd30, {{963.0, 500.5}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414448880.84>
+                              Button, 0x10de4fe50, {{1086.5, 500.5}, {120.5, 120.5}}, identifier: 'Photo7', label: 'Foto 8' <AX element pid: 36266, elementOrHash.elementID: 4416063200.73>
+                                Image, 0x10de4ff70, {{1086.5, 500.5}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414449312.85>
+                              Button, 0x10de50090, {{963.0, 624.0}, {120.5, 120.5}}, identifier: 'Photo8', label: 'Foto 9' <AX element pid: 36266, elementOrHash.elementID: 4416065440.74>
+                                Image, 0x10de501b0, {{963.0, 624.0}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414449744.86>
+                              Button, 0x10de47780, {{1086.5, 624.0}, {120.5, 120.5}}, identifier: 'Photo9', label: 'Foto 10' <AX element pid: 36266, elementOrHash.elementID: 4416067680.75>
+                                Image, 0x10de478a0, {{1086.5, 624.0}, {120.5, 120.5}} <AX element pid: 36266, elementOrHash.elementID: 4414450944.87>
+                          Other, 0x10de479c0, {{1177.0, 139.0}, {30.0, 671.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 36266, elementOrHash.elementID: 4416646448.60>
+                            Other, 0x10de47ae0, {{1204.0, 203.0}, {3.0, 604.0}} <AX element pid: 36266, elementOrHash.elementID: 4415147952.63>
+                          Other, 0x10de47c00, {{1177.0, 139.0}, {30.0, 671.0}}, label: 'Vertikaler Rollbalken, 1 Seite', value: 0 % <AX element pid: 36266, elementOrHash.elementID: 4416646448.60>
+                            Other, 0x10de47d20, {{1204.0, 203.0}, {3.0, 604.0}} <AX element pid: 36266, elementOrHash.elementID: 4415147952.63>
