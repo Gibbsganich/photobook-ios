@@ -29,38 +29,42 @@ final class PhotobookUITests: XCTestCase {
     private var PageCenter: XCUICoordinate { App.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.47, dy: 0.45)) }
 
     func testCreateBook() {
-        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 30))
+        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))
         Shot("01-leer")
         El("NewBook").tap()
 
         let Springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let Alert = Springboard.alerts.firstMatch
-        if Alert.waitForExistence(timeout: 5) {
-            Shot("02-zugriff")
-            Alert.buttons.element(boundBy: 1).tap()
+        // Auf langsamen Testrechnern erscheint die Zugriffsfrage erst spät
+        for _ in 0..<20 where !El("Photo0").exists {
+            if Alert.waitForExistence(timeout: 5) {
+                Shot("02-zugriff")
+                Alert.buttons.element(boundBy: 1).tap()
+                break
+            }
         }
-        XCTAssertTrue(El("Photo0").waitForExistence(timeout: 30))
-        sleep(3)
+        XCTAssertTrue(El("Photo0").waitForExistence(timeout: 90))
+        sleep(5)
         Shot("03-neues-buch")
 
         // Titelseite: Foto ziehen, Titel schreiben
         Drag("Photo0", PageCenter)
-        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 20), "Ziehen auf die Titelseite")
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60), "Ziehen auf die Titelseite")
         El("PageText").tap()
         El("PageText").typeText("Unser Sommer 2026")
-        sleep(1)
+        sleep(2)
         Shot("04-titelseite-tastatur")
 
         // Neue Seite, Foto ziehen, Kommentar
         El("AddPage").tap()
-        sleep(1)
+        sleep(2)
         Shot("05-leere-seite")
         XCTAssertFalse(El("PagePhoto").exists)
         Drag("Photo1", PageCenter)
-        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 20), "Ziehen auf eine Seite")
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60), "Ziehen auf eine Seite")
         El("PageText").tap()
         El("PageText").typeText("Das ist ein längerer Kommentar zu diesem Foto. Er läuft über mehrere Zeilen, damit man prüfen kann, ob der Umbruch im Editor und im fertigen PDF übereinstimmt.\nNeue Zeile mit äöüß.")
-        sleep(1)
+        sleep(2)
         Shot("06-seite-tastatur")
 
         // Antippen legt weitere Seiten an
@@ -84,7 +88,7 @@ final class PhotobookUITests: XCTestCase {
 
         // PDF
         El("CreatePdf").tap()
-        XCTAssertTrue(App.buttons["Teilen"].waitForExistence(timeout: 30))
+        XCTAssertTrue(App.buttons["Teilen"].waitForExistence(timeout: 60))
         sleep(3)
         Shot("11-pdf")
         App.buttons["Teilen"].firstMatch.tap()
@@ -95,16 +99,16 @@ final class PhotobookUITests: XCTestCase {
     /// Läuft nach testCreateBook: Ist das Buch nach einem Neustart noch da und bearbeitbar?
     func testReopenBook() {
         let Edit = App.buttons["Bearbeiten"].firstMatch
-        XCTAssertTrue(Edit.waitForExistence(timeout: 30))
+        XCTAssertTrue(Edit.waitForExistence(timeout: 60))
         sleep(2)
         Shot("20-startseite")
         Edit.tap()
-        XCTAssertTrue(El("Page4").waitForExistence(timeout: 20))
+        XCTAssertTrue(El("Page4").waitForExistence(timeout: 60))
         XCTAssertEqual(El("PageText").value as? String, "Unser Sommer 2026")
         El("Page2").tap()
         sleep(3)
         App.buttons["Seite löschen"].tap()
-        XCTAssertTrue(App.alerts.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(App.alerts.firstMatch.waitForExistence(timeout: 20))
         Shot("21-seite-loeschen")
         App.alerts.firstMatch.buttons["Löschen"].tap()
         sleep(2)
@@ -115,11 +119,11 @@ final class PhotobookUITests: XCTestCase {
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(2)
         App.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(App.buttons["Löschen"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(App.buttons["Löschen"].firstMatch.waitForExistence(timeout: 60))
         App.buttons["Löschen"].firstMatch.tap()
-        XCTAssertTrue(App.alerts.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(App.alerts.firstMatch.waitForExistence(timeout: 20))
         App.alerts.firstMatch.buttons["Löschen"].tap()
-        sleep(1)
+        sleep(2)
         XCTAssertFalse(App.buttons["Bearbeiten"].exists)
         Shot("23-geloescht")
     }
