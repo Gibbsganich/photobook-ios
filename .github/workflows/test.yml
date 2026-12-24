@@ -11,7 +11,12 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-26
+    # Mehrere Rechnertypen, weil bei GitHub zeitweise nicht alle verfügbar sind
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -54,18 +59,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: test-result
+          name: test-result-${{ matrix.runner }}
           path: Result
           retention-days: 7
 
-      - name: Ergebnisse im Zweig test-results ablegen
+      - name: Ergebnisse im Zweig test-results-… ablegen
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           find Result -name "*.png" -exec sips -Z 1500 {} \; > /dev/null
           cd Result
-          git init -q -b test-results
+          git init -q -b test-results-${{ matrix.runner }}
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A && git commit -qm "Testergebnisse"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-${{ matrix.runner }}
