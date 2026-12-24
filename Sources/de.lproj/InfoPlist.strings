@@ -1,0 +1,3 @@
+/* Deutsche Lokalisierung: damit iOS Systemmenüs auf Deutsch anzeigt */
+"CFBundleDisplayName" = "Photobook";
+"NSPhotoLibraryUsageDescription" = "Die Fotos werden in der Fotoleiste angezeigt, damit sie in ein Fotobuch gezogen werden können.";

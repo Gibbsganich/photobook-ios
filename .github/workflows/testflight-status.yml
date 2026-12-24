@@ -1,0 +1,24 @@
+name: TestFlight-Status prüfen
+
+# Nur lesend: zeigt, ob Apple den hochgeladenen Build verarbeitet hat und welcher Testgruppe er zugeordnet ist.
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: Bundle-ID (leer = Photobook)
+        required: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Werkzeuge installieren
+        run: pip install pyjwt cryptography
+      - name: Status abfragen
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+        run: python3 tools/testflight_status.py

@@ -1,0 +1,86 @@
+name: Photobook
+options:
+  bundleIdPrefix: com.gibbsganich
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: de
+
+targets:
+  Photobook:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - Info.plist
+          - PrivacyInfo.xcprivacy
+      - path: Sources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: Photobook
+        PRODUCT_BUNDLE_IDENTIFIER: com.gibbsganich.photobook
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Photobook
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations:
+          - de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: Die Fotos werden in der Fotoleiste angezeigt, damit sie in ein Fotobuch gezogen werden können.
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        ITSAppUsesNonExemptEncryption: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.gibbsganich.photobook.asset
+            UTTypeDescription: Foto aus der Fotoleiste
+            UTTypeConformsTo:
+              - public.data
+            UTTypeTagSpecification: {}
+  PhotobookUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests
+        excludes:
+          - Info.plist
+          - Photos
+    dependencies:
+      - target: Photobook
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gibbsganich.photobook.uitests
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Photobook:
+    build:
+      targets:
+        Photobook: all
+        PhotobookUITests: [test]
+    test:
+      targets:
+        - PhotobookUITests

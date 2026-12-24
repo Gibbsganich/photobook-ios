@@ -1,0 +1,126 @@
+import XCTest
+
+/// Bedient die App wie ein Nutzer und legt Bildschirmfotos ab
+final class PhotobookUITests: XCTestCase {
+    private var App: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .landscapeLeft
+        App = XCUIApplication()
+        App.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        App.launch()
+    }
+
+    private func Shot(_ Name: String) {
+        let Picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        Picture.name = Name
+        Picture.lifetime = .keepAlways
+        add(Picture)
+    }
+
+    private func El(_ Id: String) -> XCUIElement { App.descendants(matching: .any).matching(identifier: Id).firstMatch }
+
+    private func Drag(_ PhotoId: String, _ Target: XCUICoordinate) {
+        El(PhotoId).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 1.2, thenDragTo: Target, withVelocity: .slow, thenHoldForDuration: 1)
+    }
+
+    private var PageCenter: XCUICoordinate { App.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.47, dy: 0.45)) }
+
+    func testCreateBook() {
+        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 30))
+        Shot("01-leer")
+        El("NewBook").tap()
+
+        let Springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let Alert = Springboard.alerts.firstMatch
+        if Alert.waitForExistence(timeout: 5) {
+            Shot("02-zugriff")
+            Alert.buttons.element(boundBy: 1).tap()
+        }
+        XCTAssertTrue(El("Photo0").waitForExistence(timeout: 30))
+        sleep(3)
+        Shot("03-neues-buch")
+
+        // Titelseite: Foto ziehen, Titel schreiben
+        Drag("Photo0", PageCenter)
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 20), "Ziehen auf die Titelseite")
+        El("PageText").tap()
+        El("PageText").typeText("Unser Sommer 2026")
+        sleep(1)
+        Shot("04-titelseite-tastatur")
+
+        // Neue Seite, Foto ziehen, Kommentar
+        El("AddPage").tap()
+        sleep(1)
+        Shot("05-leere-seite")
+        XCTAssertFalse(El("PagePhoto").exists)
+        Drag("Photo1", PageCenter)
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 20), "Ziehen auf eine Seite")
+        El("PageText").tap()
+        El("PageText").typeText("Das ist ein längerer Kommentar zu diesem Foto. Er läuft über mehrere Zeilen, damit man prüfen kann, ob der Umbruch im Editor und im fertigen PDF übereinstimmt.\nNeue Zeile mit äöüß.")
+        sleep(1)
+        Shot("06-seite-tastatur")
+
+        // Antippen legt weitere Seiten an
+        El("Photo2").tap()
+        sleep(3)
+        El("Photo3").tap()
+        sleep(6)
+        XCTAssertTrue(El("Page4").exists, "Antippen legt neue Seiten an")
+        Shot("07-antippen")
+
+        // Reihenfolge ändern
+        App.buttons["Seite nach oben"].tap()
+        sleep(2)
+        Shot("08-verschoben")
+        El("Page4").press(forDuration: 1.2, thenDragTo: El("Page2"), withVelocity: .slow, thenHoldForDuration: 1)
+        sleep(2)
+        Shot("09-gezogen")
+        El("Page1").tap()
+        sleep(4)
+        Shot("10-seite2")
+
+        // PDF
+        El("CreatePdf").tap()
+        XCTAssertTrue(App.buttons["Teilen"].waitForExistence(timeout: 30))
+        sleep(3)
+        Shot("11-pdf")
+        App.buttons["Teilen"].firstMatch.tap()
+        sleep(4)
+        Shot("12-teilen")
+    }
+
+    /// Läuft nach testCreateBook: Ist das Buch nach einem Neustart noch da und bearbeitbar?
+    func testReopenBook() {
+        let Edit = App.buttons["Bearbeiten"].firstMatch
+        XCTAssertTrue(Edit.waitForExistence(timeout: 30))
+        sleep(2)
+        Shot("20-startseite")
+        Edit.tap()
+        XCTAssertTrue(El("Page4").waitForExistence(timeout: 20))
+        XCTAssertEqual(El("PageText").value as? String, "Unser Sommer 2026")
+        El("Page2").tap()
+        sleep(3)
+        App.buttons["Seite löschen"].tap()
+        XCTAssertTrue(App.alerts.firstMatch.waitForExistence(timeout: 5))
+        Shot("21-seite-loeschen")
+        App.alerts.firstMatch.buttons["Löschen"].tap()
+        sleep(2)
+        XCTAssertFalse(El("Page4").exists)
+        XCUIDevice.shared.orientation = .portrait
+        sleep(3)
+        Shot("22-hochkant")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        App.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(App.buttons["Löschen"].firstMatch.waitForExistence(timeout: 10))
+        App.buttons["Löschen"].firstMatch.tap()
+        XCTAssertTrue(App.alerts.firstMatch.waitForExistence(timeout: 5))
+        App.alerts.firstMatch.buttons["Löschen"].tap()
+        sleep(1)
+        XCTAssertFalse(App.buttons["Bearbeiten"].exists)
+        Shot("23-geloescht")
+    }
+}

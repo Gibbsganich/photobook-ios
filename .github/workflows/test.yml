@@ -1,0 +1,54 @@
+name: App testen
+
+# Von Hand gestartet: bedient die App auf einem simulierten iPad und stellt Bildschirmfotos und das erzeugte PDF bereit.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode-Projekt erzeugen
+        run: brew install xcodegen && xcodegen generate
+
+      - name: iPad starten und Testfotos laden
+        run: |
+          xcrun simctl list devices available | grep iPad
+          Device=$(xcrun simctl list devices available | grep -E "iPad Pro 11" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          test -n "$Device" || Device=$(xcrun simctl list devices available | grep iPad | tail -1 | grep -oE "[0-9A-F-]{36}")
+          echo "DEVICE=$Device" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$Device" -b
+          xcrun simctl addmedia "$Device" Tests/Photos/*.jpg
+
+      - name: Testen
+        run: |
+          set +e
+          Run() {
+            xcodebuild test -project Photobook.xcodeproj -scheme Photobook -destination "id=$DEVICE" \
+              -derivedDataPath build -resultBundlePath "$1.xcresult" -parallel-testing-enabled NO \
+              -only-testing:"PhotobookUITests/PhotobookUITests/$1" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- >> test.log 2>&1
+          }
+          mkdir -p Result
+          Run testCreateBook; First=$?
+          Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
+          find "$Data/tmp/Export" -name "*.pdf" -exec cp {} Result/ \;
+          find "$Data/Library/Application Support/Books" -name book.json -exec cp {} Result/ \;
+          Run testReopenBook; Second=$?
+          for Name in testCreateBook testReopenBook; do
+            xcrun xcresulttool export attachments --path $Name.xcresult --output-path Result/$Name
+          done
+          cp test.log Result/
+          grep -E "Sources/.*(error|warning):|Tests/.*error|error:|Test Case|\*\* " test.log | sort -u | head -60
+          echo "Erstellen: $First, Wieder öffnen: $Second"
+          exit $((First + Second))
+
+      - name: Ergebnisse bereitstellen
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-result
+          path: Result
+          retention-days: 7

@@ -1,0 +1,8 @@
+Photobook.xcodeproj/
+build/
+DerivedData/
+*.ipa
+Payload/
+Sources/Info.plist
+.DS_Store
+Tests/Info.plist
