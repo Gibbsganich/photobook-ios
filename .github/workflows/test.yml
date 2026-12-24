@@ -4,6 +4,9 @@ name: App testen
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: xcode-27
@@ -20,7 +23,7 @@ jobs:
           Device=$(xcrun simctl list devices available | grep -E "iPad Pro 11" | tail -1 | grep -oE "[0-9A-F-]{36}")
           test -n "$Device" || Device=$(xcrun simctl list devices available | grep iPad | tail -1 | grep -oE "[0-9A-F-]{36}")
           echo "DEVICE=$Device" >> "$GITHUB_ENV"
-          xcrun simctl bootstatus "$Device" -b
+          xcrun simctl bootstatus "$Device" -b > /dev/null
           xcrun simctl addmedia "$Device" Tests/Photos/*.jpg
 
       - name: Testen
@@ -52,3 +55,15 @@ jobs:
           name: test-result
           path: Result
           retention-days: 7
+
+      - name: Ergebnisse im Zweig test-results ablegen
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          find Result -name "*.png" -exec sips -Z 1500 {} \; > /dev/null
+          cd Result
+          git init -q -b test-results
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "Testergebnisse"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results

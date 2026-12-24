@@ -51,21 +51,21 @@ final class PhotoLibrary: NSObject, ObservableObject, PHPhotoLibraryChangeObserv
         var Result = [Self.AllPhotos]
         let Smart: [PHAssetCollectionSubtype] = [.smartAlbumFavorites, .smartAlbumPanoramas, .smartAlbumScreenshots]
         for Subtype in Smart {
-            Append(PHAssetCollection.fetchAssetCollections(with: .smartAlbum, subtype: Subtype, options: nil), &Result)
+            Result += NonEmpty(PHAssetCollection.fetchAssetCollections(with: .smartAlbum, subtype: Subtype, options: nil))
         }
         let Sorting = PHFetchOptions()
         Sorting.sortDescriptors = [NSSortDescriptor(key: "localizedTitle", ascending: true)]
-        Append(PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: Sorting), &Result)
+        Result += NonEmpty(PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: Sorting))
         Albums = Result
         if !Result.contains(SelectedAlbum) { SelectedAlbum = Self.AllPhotos }
     }
 
-    private func Append(_ Collections: PHFetchResult<PHAssetCollection>, _ Result: inout [PhotoAlbum]) {
-        Collections.enumerateObjects { Collection, _, _ in
+    private func NonEmpty(_ Collections: PHFetchResult<PHAssetCollection>) -> [PhotoAlbum] {
+        (0..<Collections.count).compactMap { Index in
+            let Collection = Collections.object(at: Index)
             let HasImages = PHAsset.fetchAssets(in: Collection, options: Self.ImageOptions(Limit: 1)).count > 0
-            if HasImages, let Title = Collection.localizedTitle {
-                Result.append(PhotoAlbum(id: Collection.localIdentifier, Title: Title))
-            }
+            guard HasImages, let Title = Collection.localizedTitle else { return nil }
+            return PhotoAlbum(id: Collection.localIdentifier, Title: Title)
         }
     }
 
