@@ -9,10 +9,17 @@ name: TestFlight hochladen
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Rechnertyp
+        type: choice
+        default: macos-26
+        options: [macos-26, xcode-27]
 
 jobs:
   testflight:
-    runs-on: xcode-27
+    # Ausweichrechner wählbar, weil bei GitHub zeitweise nicht alle verfügbar sind
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
