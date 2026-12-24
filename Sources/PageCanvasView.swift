@@ -20,10 +20,12 @@ struct PageCanvasView: View {
                 .frame(width: PageLayout.Size.width * Scale, height: PageHeight)
                 .position(x: Proxy.size.width / 2, y: Proxy.size.height / 2 - Shift)
         }
-        .background {
-            Color(.systemGray5).onTapGesture { EndEditing() }
-        }
         .clipped()
+        .background {
+            Color(.systemGray5)
+                .ignoresSafeArea(edges: .bottom)
+                .onTapGesture { EndEditing() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { Note in
             guard let Frame = Note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
             // Schwebende (kleine) Tastaturen verdecken die Seite kaum und werden ignoriert

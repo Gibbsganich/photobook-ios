@@ -81,6 +81,10 @@ struct PageStripView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // Oben, damit der Knopf auch bei eingeblendeter Tastatur erreichbar ist
+            AddButton
+                .padding(12)
+            Divider()
             ScrollViewReader { Reader in
                 List {
                     Row(Model.Current.Pages[0], 0)
@@ -137,36 +141,36 @@ struct PageStripView: View {
         .listRowBackground(Color.clear)
     }
 
-    private var BottomBar: some View {
-        VStack(spacing: 10) {
-            Button {
-                EndEditing()
-                withAnimation { _ = Model.AddPage() }
-            } label: {
-                Label("Neue Seite", systemImage: "plus")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .accessibilityIdentifier("AddPage")
-            .scaleEffect(IsDropTarget ? 1.06 : 1)
-            .onDrop(of: [AssetDrag.ContentType, .image], isTargeted: $IsDropTarget) { Model.HandleDrop($0, PageId: nil) }
-
-            HStack {
-                Button { withAnimation { Model.MoveSelected(-1) } } label: { Image(systemName: "arrow.up") }
-                    .disabled(!Model.CanMoveSelected(-1))
-                    .accessibilityLabel("Seite nach oben")
-                Spacer()
-                Button { withAnimation { Model.MoveSelected(1) } } label: { Image(systemName: "arrow.down") }
-                    .disabled(!Model.CanMoveSelected(1))
-                    .accessibilityLabel("Seite nach unten")
-                Spacer()
-                Button { AskDelete(Model.SelectedPage) } label: { Image(systemName: "trash") }
-                    .tint(.red)
-                    .disabled(Model.SelectedPage.IsTitle)
-                    .accessibilityLabel("Seite löschen")
-            }
-            .buttonStyle(.bordered)
+    private var AddButton: some View {
+        Button {
+            EndEditing()
+            withAnimation { _ = Model.AddPage() }
+        } label: {
+            Label("Neue Seite", systemImage: "plus")
+                .frame(maxWidth: .infinity)
         }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("AddPage")
+        .scaleEffect(IsDropTarget ? 1.06 : 1)
+        .onDrop(of: [AssetDrag.ContentType, .image], isTargeted: $IsDropTarget) { Model.HandleDrop($0, PageId: nil) }
+    }
+
+    private var BottomBar: some View {
+        HStack {
+            Button { withAnimation { Model.MoveSelected(-1) } } label: { Image(systemName: "arrow.up").frame(width: 18, height: 22) }
+                .disabled(!Model.CanMoveSelected(-1))
+                .accessibilityLabel("Seite nach oben")
+            Spacer()
+            Button { withAnimation { Model.MoveSelected(1) } } label: { Image(systemName: "arrow.down").frame(width: 18, height: 22) }
+                .disabled(!Model.CanMoveSelected(1))
+                .accessibilityLabel("Seite nach unten")
+            Spacer()
+            Button { AskDelete(Model.SelectedPage) } label: { Image(systemName: "trash").frame(width: 18, height: 22) }
+                .tint(.red)
+                .disabled(Model.SelectedPage.IsTitle)
+                .accessibilityLabel("Seite löschen")
+        }
+        .buttonStyle(.bordered)
         .padding(12)
     }
 

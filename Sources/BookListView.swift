@@ -96,9 +96,9 @@ private struct BookRow: View {
             .buttonStyle(.plain)
 
             HStack(spacing: 10) {
-                Button(action: OnEdit) { Label("Bearbeiten", systemImage: "pencil") }
-                Button(action: OnShare) { Label("Teilen", systemImage: "square.and.arrow.up") }
-                Button(role: .destructive, action: OnDelete) { Label("Löschen", systemImage: "trash") }
+                Button(action: OnEdit) { Label("Bearbeiten", systemImage: "pencil").frame(width: 26, height: 28) }
+                Button(action: OnShare) { Label("Teilen", systemImage: "square.and.arrow.up").frame(width: 26, height: 28) }
+                Button(role: .destructive, action: OnDelete) { Label("Löschen", systemImage: "trash").frame(width: 26, height: 28) }
                     .tint(.red)
             }
             .labelStyle(.iconOnly)
