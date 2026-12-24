@@ -1,7 +1,9 @@
 name: App testen
 
-# Von Hand gestartet: bedient die App auf einem simulierten iPad und stellt Bildschirmfotos und das erzeugte PDF bereit.
+# Von Hand oder durch Hochladen in den Zweig „test“ gestartet: bedient die App auf einem simulierten iPad und stellt Bildschirmfotos und das erzeugte PDF bereit.
 on:
+  push:
+    branches: [test]
   workflow_dispatch:
 
 permissions:
