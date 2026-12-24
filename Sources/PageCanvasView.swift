@@ -4,6 +4,8 @@ import SwiftUI
 struct PageCanvasView: View {
     @ObservedObject var Model: EditorModel
     @State private var KeyboardTop: CGFloat = .infinity
+    /// Unterkante des Cursors, gemessen ab Oberkante des Textfelds
+    @State private var CaretBottom: CGFloat = 0
     @State private var IsDropTarget = false
 
     private let Padding: CGFloat = 20
@@ -13,9 +15,15 @@ struct PageCanvasView: View {
             let Scale = max(0.1, min((Proxy.size.width - 2 * Padding) / PageLayout.Size.width,
                                      (Proxy.size.height - 2 * Padding) / PageLayout.Size.height))
             let PageHeight = PageLayout.Size.height * Scale
-            let PageBottom = Proxy.frame(in: .global).minY + (Proxy.size.height + PageHeight) / 2
-            // Bei eingeblendeter Tastatur rutscht die Seite so weit hoch, dass das Textfeld sichtbar bleibt
-            let Shift = max(0, PageBottom + 8 - KeyboardTop)
+            let Frame = Proxy.frame(in: .global)
+            let PageTop = Frame.minY + (Proxy.size.height - PageHeight) / 2
+            let TextTop = PageTop + PageLayout.TextRect(Model.SelectedPage).minY * Scale
+            // Bei eingeblendeter Tastatur rutscht die Seite hoch: höchstens bis zum Seitenende, möglichst mit
+            // sichtbarem Textanfang, immer aber so weit, dass der Cursor über der Tastatur steht
+            let Longest = max(0, PageTop + PageHeight + 8 - KeyboardTop)
+            let ToTextStart = max(0, TextTop - Frame.minY - 50)
+            let ToCaret = TextTop + CaretBottom + 30 - KeyboardTop
+            let Shift = min(Longest, max(ToTextStart, ToCaret))
             PageView(Scale)
                 .frame(width: PageLayout.Size.width * Scale, height: PageHeight)
                 .position(x: Proxy.size.width / 2, y: Proxy.size.height / 2 - Shift)
@@ -71,7 +79,9 @@ struct PageCanvasView: View {
                 }
                 PageTextView(Content: Page.Content,
                              TextFont: PageLayout.TextFont(Page, Fitted.PointSize * Scale),
-                             Centered: Page.IsTitle) { Model.SetContent($0, PageId: Page.id) }
+                             Centered: Page.IsTitle,
+                             OnChange: { Model.SetContent($0, PageId: Page.id) },
+                             OnCaret: { NewBottom in withAnimation(.easeOut(duration: 0.2)) { CaretBottom = NewBottom } })
             }
             .id(Page.id)
             .Place(TextArea, Scale)
@@ -170,8 +180,9 @@ private struct PageTextView: UIViewRepresentable {
     let TextFont: UIFont
     let Centered: Bool
     let OnChange: (String) -> Void
+    let OnCaret: (CGFloat) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(OnChange) }
+    func makeCoordinator() -> Coordinator { Coordinator(OnChange, OnCaret) }
 
     func makeUIView(context: Context) -> UITextView {
         let Field = UITextView()
@@ -192,6 +203,7 @@ private struct PageTextView: UIViewRepresentable {
 
     func updateUIView(_ Field: UITextView, context: Context) {
         context.coordinator.OnChange = OnChange
+        context.coordinator.OnCaret = OnCaret
         if Field.font != TextFont { Field.font = TextFont }
         // Während einer Eingabe mit Vorschlägen (markedText) nicht eingreifen
         if Field.text != Content && Field.markedTextRange == nil { Field.text = Content }
@@ -199,7 +211,31 @@ private struct PageTextView: UIViewRepresentable {
 
     final class Coordinator: NSObject, UITextViewDelegate {
         var OnChange: (String) -> Void
-        init(_ OnChange: @escaping (String) -> Void) { self.OnChange = OnChange }
-        func textViewDidChange(_ textView: UITextView) { OnChange(textView.text) }
+        var OnCaret: (CGFloat) -> Void
+        private var LastBottom: CGFloat = -1
+
+        init(_ OnChange: @escaping (String) -> Void, _ OnCaret: @escaping (CGFloat) -> Void) {
+            self.OnChange = OnChange
+            self.OnCaret = OnCaret
+        }
+
+        func textViewDidChange(_ textView: UITextView) {
+            OnChange(textView.text)
+            ReportCaret(textView)
+        }
+
+        func textViewDidBeginEditing(_ textView: UITextView) { ReportCaret(textView) }
+        func textViewDidChangeSelection(_ textView: UITextView) { ReportCaret(textView) }
+
+        /// Erst nach dem Umbruch steht die Cursorposition fest
+        private func ReportCaret(_ Field: UITextView) {
+            DispatchQueue.main.async { [weak self, weak Field] in
+                guard let self, let Field, Field.isFirstResponder, let Range = Field.selectedTextRange else { return }
+                let Bottom = Field.caretRect(for: Range.end).maxY - Field.contentOffset.y
+                guard Bottom.isFinite, abs(Bottom - self.LastBottom) > 1 else { return }
+                self.LastBottom = Bottom
+                self.OnCaret(Bottom)
+            }
+        }
     }
 }
