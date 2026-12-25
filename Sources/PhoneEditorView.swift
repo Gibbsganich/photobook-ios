@@ -82,6 +82,7 @@ struct PhoneEditorView: View {
         .DeletePageAlert($PageToDelete, Model)
         .onChange(of: Model.SelectedId) { EndEditing() }
         .onChange(of: Phase) { if Phase != .active { Model.SaveNow() } }
+        .onAppear { Model.Open() }
         .task { Model.FindPlaces() }
         .onDisappear {
             Finder.Stop()

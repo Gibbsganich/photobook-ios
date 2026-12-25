@@ -6,6 +6,7 @@ var IsPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 /// Startseite: Liste der Fotobücher
 struct BookListView: View {
     @EnvironmentObject private var Store: BookStore
+    @EnvironmentObject private var Sync: CloudSync
     @State private var Path: [UUID] = []
     @State private var BookToDelete: Book?
     @State private var BookToShare: Book?
@@ -17,7 +18,11 @@ struct BookListView: View {
                     ContentUnavailableView {
                         Label("Noch keine Fotobücher", systemImage: "book.closed")
                     } description: {
-                        Text("Lege dein erstes Fotobuch an.")
+                        if case .Loading = Sync.Status {
+                            Text(Sync.StatusText)
+                        } else {
+                            Text("Lege dein erstes Fotobuch an.")
+                        }
                     } actions: {
                         Group {
                             if IsPhone {
@@ -34,6 +39,7 @@ struct BookListView: View {
             }
             .navigationTitle("Fotobücher")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) { CloudMenu(Sync: Sync) }
                 ToolbarItem(placement: .primaryAction) {
                     Group {
                         if IsPhone {
@@ -62,7 +68,7 @@ struct BookListView: View {
             Button("Löschen", role: .destructive) { Store.Delete(Item) }
             Button("Abbrechen", role: .cancel) {}
         } message: { Item in
-            Text("„\(Item.Title)“ wird endgültig gelöscht. Die Fotos in deiner Mediathek bleiben erhalten.")
+            Text("„\(Item.Title)“ wird endgültig gelöscht. \(Sync.IsEnabled && Sync.Status != .Unavailable ? "Es verschwindet auch auf deinen anderen Geräten. " : "")Die Fotos in deiner Mediathek bleiben erhalten.")
         }
         .alert("Hinweis", isPresented: Binding(get: { Store.ErrorText != nil }, set: { if !$0 { Store.ErrorText = nil } })) {
             Button("OK", role: .cancel) {}

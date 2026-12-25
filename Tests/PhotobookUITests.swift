@@ -9,6 +9,8 @@ final class PhotobookUITests: XCTestCase {
         if UIDevice.current.userInterfaceIdiom == .pad { XCUIDevice.shared.orientation = .landscapeLeft }
         App = XCUIApplication()
         App.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        // Zwei Simulatoren tauschen Fotobücher über einen Ordner des Testrechners aus, der iCloud ersetzt
+        if name.contains("testSync") { App.launchArguments += ["-SyncFolder", "/tmp/photobook-sync"] }
         App.launch()
     }
 
@@ -152,6 +154,47 @@ final class PhotobookUITests: XCTestCase {
         sleep(2)
         XCTAssertFalse(App.buttons["Bearbeiten"].exists)
         Shot("23-geloescht")
+    }
+
+    /// iPad: Fotobuch anlegen und in den gemeinsamen Ordner geben
+    func testSyncSend() {
+        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))
+        NewBook("Hochformat")
+        XCTAssertTrue(El("Photo1").waitForExistence(timeout: 90))
+        El("PageText").tap()
+        El("PageText").typeText("Vom iPad")
+        El("AddPage").tap()
+        sleep(1)
+        El("Photo1").tap()
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60))
+        sleep(6)
+        App.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(5)
+        Shot("50-abgleich-ipad")
+        XCTAssertTrue((El("CloudMenu").value as? String ?? "").hasPrefix("Abgeglichen"))
+    }
+
+    /// iPhone: Fotobuch vom iPad erscheint, wird ergänzt und wieder gelöscht
+    func testSyncReceive() {
+        let Row = App.buttons.matching(NSPredicate(format: "label CONTAINS 'Vom iPad'")).firstMatch
+        XCTAssertTrue(Row.waitForExistence(timeout: 60), "Fotobuch vom iPad erscheint")
+        sleep(3)
+        Shot("51-abgleich-iphone")
+        Row.tap()
+        sleep(3)
+        App.swipeLeft()
+        sleep(3)
+        XCTAssertTrue(El("PagePhoto").exists)
+        El("PageText").tap()
+        El("PageText").typeText("Ergänzt auf dem iPhone")
+        App.buttons["Fertig"].firstMatch.tap()
+        sleep(4)
+        Shot("52-abgleich-iphone-text")
+        App.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(4)
+        El("CloudMenu").tap()
+        sleep(2)
+        Shot("53-abgleich-menue")
     }
 
     /// iPhone: Aufnahme (im Simulator ein Beispielbild), Text, Auswahl aus der Mediathek, Übersicht, PDF

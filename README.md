@@ -34,7 +34,18 @@ Bilddetails am unteren Rand, darunter der Text. Wischen wechselt die Seite.
   Ort und Höhe einer Aufnahme stammen vom Standort des iPhones. Aufnahmen liegen nur im Fotobuch, nicht in der Mediathek.
 - **Unten:** Seitenübersicht (verschieben, löschen), Seite löschen, PDF erstellen, neue Seite.
 - Neue Bücher sind im Hochformat, weil nur dieses einen Textbereich hat. Das PDF sieht aus wie auf dem iPad.
-- Fotobücher werden zwischen iPhone und iPad nicht abgeglichen.
+
+## Abgleich über iCloud
+
+Fotobücher werden zwischen allen Geräten mit derselben Apple-ID abgeglichen. Das Wolkensymbol auf der Startseite zeigt den Stand
+und enthält den Schalter zum Ausschalten.
+
+- Jedes Gerät hält seine Fotobücher weiter selbst vor; ohne Netz kann normal gearbeitet werden.
+- Wurde dasselbe Fotobuch auf zwei Geräten gleichzeitig geändert, bleibt die zweite Fassung als „… (Kopie)“ erhalten.
+- Gelöschte Fotobücher verschwinden auf allen Geräten, außer es wurde dort noch daran weitergearbeitet.
+- Technik: `Sources/SyncEngine.swift` (Regeln, getestet durch `Tests/Sync/main.swift`), `Sources/CloudSync.swift` (iCloud).
+- **Voraussetzung** (einmalig, developer.apple.com → Identifiers): iCloud-Container `iCloud.com.gibbsganich.photobook` anlegen, bei der
+  App-ID `com.gibbsganich.photobook` **iCloud** aktivieren und diesen Container zuordnen.
 
 ## Technik
 
@@ -57,6 +68,7 @@ Datenschutzerklärung: [DATENSCHUTZ.md](DATENSCHUTZ.md)
 
 | Version | Änderungen |
 |---|---|
+| 1.3.0 | Abgleich der Fotobücher zwischen iPhone und iPad über iCloud |
 | 1.2.0 | iPhone-Fassung für Fotodokumentation unterwegs, mit Kamera und Mehrfachauswahl |
 | 1.1.0 | Querformat: Fotos so groß wie möglich, Infozeile auf dem Foto, kein Kommentar |
 | 1.0.0 | Erste Version: Fotobücher verwalten, Seiten bearbeiten, Fotos aus der Mediathek, Fotoinfos, PDF |

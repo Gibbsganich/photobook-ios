@@ -205,6 +205,10 @@ struct PageTextView: UIViewRepresentable {
     var OnFocus: (Bool) -> Void = { _ in }
     var Identifier = "PageText"
 
+    /// Wird irgendwo gerade getippt?
+    private static weak var ActiveField: UITextView?
+    static var IsEditing: Bool { ActiveField?.isFirstResponder ?? false }
+
     func makeCoordinator() -> Coordinator { Coordinator(OnChange, OnCaret) }
 
     func makeUIView(context: Context) -> UITextView {
@@ -260,6 +264,7 @@ struct PageTextView: UIViewRepresentable {
         }
 
         func textViewDidBeginEditing(_ textView: UITextView) {
+            PageTextView.ActiveField = textView
             OnFocus(true)
             ReportCaret(textView)
         }

@@ -24,6 +24,11 @@ jobs:
       - name: Xcode-Projekt erzeugen
         run: brew install xcodegen && xcodegen generate
 
+      - name: Regeln des Abgleichs prüfen
+        run: |
+          swiftc -o synctest Sources/BookModel.swift Sources/SyncEngine.swift Tests/Sync/main.swift
+          ./synctest
+
       - name: iPad starten und Testfotos laden
         run: |
           xcrun simctl list devices available | grep iPad
@@ -50,6 +55,8 @@ jobs:
           Run testLandscapeBook; Third=$?
           Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
           find "$Data/tmp/Export" -name "Gro*.pdf" -exec cp {} Result/Querformat.pdf \;
+          rm -rf /tmp/photobook-sync; mkdir -p /tmp/photobook-sync
+          Run testSyncSend; Fifth=$?
           # iPhone
           xcrun simctl shutdown "$DEVICE"
           DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \\(" | tail -1 | grep -oE "[0-9A-F-]{36}")
@@ -57,16 +64,18 @@ jobs:
           xcrun simctl addmedia "$DEVICE" Tests/Photos/*.jpg
           xcrun simctl location "$DEVICE" set 48.7758,9.1829
           Run testPhone; Fourth=$?
+          Run testSyncReceive; Sixth=$?
+          (cd /tmp/photobook-sync && find . -type f) > Result/sync.txt
           Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
           find "$Data/tmp/Export" -name "*.pdf" -exec cp {} Result/iPhone.pdf \;
           find "$Data/Library/Application Support/Books" -name book.json -exec cp {} Result/iphone.json \;
-          for Name in testCreateBook testReopenBook testLandscapeBook testPhone; do
+          for Name in testCreateBook testReopenBook testLandscapeBook testPhone testSyncSend testSyncReceive; do
             xcrun xcresulttool export attachments --path $Name.xcresult --output-path Result/$Name
           done
           cp test.log Result/
           grep -E "ZIEHEN|Sources/.*(error|warning):|Tests/.*error|error:|Test Case|\*\* " test.log | sort -u | head -60
-          echo "Erstellen: $First, Wieder öffnen: $Second, Querformat: $Third, iPhone: $Fourth"
-          exit $((First + Second + Third + Fourth))
+          echo "Erstellen: $First, Wieder öffnen: $Second, Querformat: $Third, iPhone: $Fourth, Senden: $Fifth, Empfangen: $Sixth"
+          exit $((First + Second + Third + Fourth + Fifth + Sixth))
 
       - name: Ergebnisse bereitstellen
         if: always()

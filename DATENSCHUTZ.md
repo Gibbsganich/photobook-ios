@@ -1,6 +1,6 @@
 # Datenschutzerklärung für die App „Photobook“
 
-Stand: 25. Dezember 2026 (Version 1.2)
+Stand: 25. Dezember 2026 (Version 1.3)
 
 ## 1. Verantwortlicher
 
@@ -17,7 +17,7 @@ Die App ist so gebaut, dass der Anbieter **keine personenbezogenen Daten** der N
 
 - Es gibt keine Server des Anbieters, kein Benutzerkonto und keine Registrierung.
 - Die App enthält keine Analyse- oder Statistikwerkzeuge, kein Tracking und keine Werbung.
-- Fotos und Texte werden auf dem Gerät verarbeitet und nicht an den Anbieter übertragen.
+- Fotos und Texte werden auf dem Gerät und auf Wunsch in der iCloud des Nutzers gespeichert, nicht an den Anbieter übertragen.
 
 ## 3. Zugriff auf Fotos
 
@@ -46,7 +46,11 @@ jeweiligen Anbieters.
 
 ## 6. Speicherung auf dem Gerät
 
-Die Fotobücher liegen im Speicherbereich der App. Ob sie in eine Gerätesicherung (z. B. iCloud-Backup) einbezogen werden,
+Die Fotobücher liegen im Speicherbereich der App. Ist der **Abgleich über iCloud** eingeschaltet (Voreinstellung), werden sie samt
+Fotos, Texten und Aufnahmedaten zusätzlich im privaten iCloud-Speicher des Nutzers abgelegt, damit sie auf seinen anderen Geräten
+verfügbar sind. Der Anbieter hat darauf keinen Zugriff; die Speicherung erfolgt durch Apple nach dessen Bedingungen. Der Abgleich
+lässt sich auf der Startseite über das Wolkensymbol ausschalten; bereits in iCloud abgelegte Fotobücher bleiben dort, bis sie bei
+eingeschaltetem Abgleich gelöscht werden. Ob sie in eine Gerätesicherung (z. B. iCloud-Backup) einbezogen werden,
 richtet sich nach den Einstellungen des Nutzers. Beim Löschen eines Fotobuchs oder der App werden diese Daten
 entfernt; gesicherte PDF-Dateien bleiben erhalten.
 

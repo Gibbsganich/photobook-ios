@@ -53,6 +53,7 @@ struct EditorView: View {
         } message: {
             Text(Model.ErrorText ?? "")
         }
+        .onAppear { Model.Open() }
         .task {
             Model.FindPlaces()
             await Library.Start()

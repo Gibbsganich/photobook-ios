@@ -80,5 +80,13 @@ struct Book: Codable, Hashable, Identifiable {
         return Result.isEmpty ? "Fotobuch" : Result
     }
 
+    /// Kopie unter neuer Kennung für gleichzeitige Änderungen auf zwei Geräten
+    func ConflictCopy() -> Book {
+        var Copy = self
+        Copy.id = UUID()
+        Copy.Pages[0].Content = Copy.Pages[0].Content.isEmpty ? "Kopie" : Copy.Pages[0].Content + " (Kopie)"
+        return Copy
+    }
+
     var PageCountText: String { Pages.count == 1 ? "1 Seite" : "\(Pages.count) Seiten" }
 }

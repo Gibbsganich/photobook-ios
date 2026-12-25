@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 
 /// Zustand des gerade bearbeiteten Fotobuchs; Änderungen werden automatisch gespeichert
 @MainActor
-final class EditorModel: ObservableObject {
+final class EditorModel: ObservableObject, OpenEditor {
     @Published private(set) var Current: Book
     @Published private(set) var SelectedId: UUID
     @Published private(set) var LoadingPages: Set<UUID> = []
@@ -234,8 +234,24 @@ final class EditorModel: ObservableObject {
         if Store.Save(Current) { HasChanges = false }
     }
 
+    // MARK: Änderungen von anderen Geräten
+
+    func Open() { Store.SetEditor(self) }
+
+    var BookId: UUID { Current.id }
+    var CanReplace: Bool { !HasChanges && LoadingPages.isEmpty && !PageTextView.IsEditing }
+
+    func Replace(_ Item: Book) {
+        let Index = SelectedIndex
+        Current = Item
+        if !Item.Pages.contains(where: { $0.id == SelectedId }) {
+            SelectedId = Item.Pages[min(Index, Item.Pages.count - 1)].id
+        }
+    }
+
     func Close() {
         SaveNow()
+        defer { Store.ClearEditor(self) }
         if !HasChanges && LoadingPages.isEmpty { Store.RemoveUnusedPhotos(Current) }
     }
 }

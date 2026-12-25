@@ -67,6 +67,13 @@ jobs:
           tail -5 archive.log
           exit $Status
 
+      - name: iCloud-Berechtigung eintragen
+        # Das Archiv ist unsigniert; die Berechtigung wird hier eingetragen und beim Signieren im nächsten Schritt übernommen.
+        run: |
+          App=$(ls -d "$RUNNER_TEMP"/*.xcarchive/Products/Applications/*.app)
+          codesign --force --sign - --entitlements App.entitlements "$App"
+          codesign -d --entitlements - "$App"
+
       - name: Signieren und zu App Store Connect hochladen
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -84,6 +91,7 @@ jobs:
             <key>teamID</key><string>${TEAM_ID}</string>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>
+            <key>iCloudContainerEnvironment</key><string>Production</string>
           </dict>
           </plist>
           EOF
