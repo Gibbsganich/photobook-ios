@@ -16,7 +16,9 @@ struct BookListView: View {
                     } description: {
                         Text("Lege dein erstes Fotobuch an.")
                     } actions: {
-                        Button("Neues Fotobuch", action: CreateBook).buttonStyle(.borderedProminent)
+                        Menu("Neues Fotobuch") { FormatButtons }
+                            .menuStyle(.button)
+                            .buttonStyle(.borderedProminent)
                     }
                 } else {
                     BookList
@@ -25,7 +27,7 @@ struct BookListView: View {
             .navigationTitle("Fotobücher")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button(action: CreateBook) { Label("Neu", systemImage: "plus") }
+                    Menu { FormatButtons } label: { Label("Neu", systemImage: "plus") }
                         .accessibilityIdentifier("NewBook")
                 }
             }
@@ -65,8 +67,15 @@ struct BookListView: View {
         }
     }
 
-    private func CreateBook() {
-        if let Item = Store.Create() { Path = [Item.id] }
+    /// Auswahl des Formats beim Anlegen
+    private var FormatButtons: some View {
+        ForEach(PageFormat.allCases) { Format in
+            Button {
+                if let Item = Store.Create(Format) { Path = [Item.id] }
+            } label: {
+                Label(Format.Title, systemImage: Format.Symbol)
+            }
+        }
     }
 }
 
@@ -80,11 +89,13 @@ private struct BookRow: View {
         HStack(spacing: 20) {
             Button(action: OnEdit) {
                 HStack(spacing: 20) {
-                    ThumbnailView(Page: Item.Pages[0], BookId: Item.id, Width: 110)
+                    ThumbnailView(Page: Item.Pages[0], Format: Item.Format, BookId: Item.id,
+                                  Width: Item.Format == .Portrait ? 110 : 150)
                         .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+                        .frame(width: 150)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(Item.Title).font(.title2.weight(.semibold)).lineLimit(2)
-                        Text(Item.PageCountText).foregroundStyle(.secondary)
+                        Text("\(Item.Format.Title) · \(Item.PageCountText)").foregroundStyle(.secondary)
                         Text("Geändert am \(Item.ModifiedAt.formatted(.dateTime.day().month(.wide).year().hour().minute().locale(Locale(identifier: "de_DE"))))")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)

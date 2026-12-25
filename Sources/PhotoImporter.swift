@@ -11,10 +11,7 @@ struct PhotoImportError: LocalizedError {
 
 /// Holt Fotos aus der Mediathek, legt eine Kopie im Fotobuch an und liest die Bilddaten aus
 enum PhotoImporter {
-    /// Reicht bei 19 cm Breite für 400 dpi
-    static let MaxPixel = 3000
-
-    static func Import(AssetId: String, BookId: UUID) async throws -> PagePhoto {
+    static func Import(AssetId: String, BookId: UUID, MaxPixel: Int) async throws -> PagePhoto {
         guard let Asset = PHAsset.fetchAssets(withLocalIdentifiers: [AssetId], options: nil).firstObject else {
             throw PhotoImportError(Message: "Das Foto wurde in der Mediathek nicht gefunden.")
         }
@@ -22,16 +19,16 @@ enum PhotoImporter {
         let AssetDate = Asset.creationDate
         let AssetLocation = Asset.location
         return try await Task.detached(priority: .userInitiated) {
-            var Photo = try Store(Raw, BookId: BookId, AssetDate: AssetDate, AssetLocation: AssetLocation)
+            var Photo = try Store(Raw, BookId: BookId, MaxPixel: MaxPixel, AssetDate: AssetDate, AssetLocation: AssetLocation)
             Photo.AssetId = AssetId
             return Photo
         }.value
     }
 
     /// Für Bilder, die aus einer anderen App hereingezogen werden
-    static func Import(Raw: Data, BookId: UUID) async throws -> PagePhoto {
+    static func Import(Raw: Data, BookId: UUID, MaxPixel: Int) async throws -> PagePhoto {
         try await Task.detached(priority: .userInitiated) {
-            try Store(Raw, BookId: BookId, AssetDate: nil, AssetLocation: nil)
+            try Store(Raw, BookId: BookId, MaxPixel: MaxPixel, AssetDate: nil, AssetLocation: nil)
         }.value
     }
 
@@ -52,7 +49,7 @@ enum PhotoImporter {
         }
     }
 
-    private static func Store(_ Raw: Data, BookId: UUID, AssetDate: Date?, AssetLocation: CLLocation?) throws -> PagePhoto {
+    private static func Store(_ Raw: Data, BookId: UUID, MaxPixel: Int, AssetDate: Date?, AssetLocation: CLLocation?) throws -> PagePhoto {
         guard let Source = CGImageSourceCreateWithData(Raw as CFData, nil) else {
             throw PhotoImportError(Message: "Das Bildformat wird nicht unterstützt.")
         }

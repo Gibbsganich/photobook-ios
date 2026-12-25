@@ -17,46 +17,56 @@ enum PageRenderer {
     }
 
     /// Zeichnet eine Seite in den aktuellen Grafikkontext (Koordinaten in PDF-Punkten)
-    static func Draw(_ Page: BookPage, Picture: UIImage?, ShowPlaceholder: Bool) {
-        let PhotoRect = PageLayout.PhotoRect(Page)
-        if let Picture {
-            Picture.draw(in: PhotoRect)
+    static func Draw(_ Layout: PageLayout, Picture: UIImage?, ShowPlaceholder: Bool) {
+        let Page = Layout.Page
+        let ShowText = Layout.HasText && !Page.Content.isEmpty
+        if let Picture, let Context = UIGraphicsGetCurrentContext() {
+            Context.saveGState()
+            Context.clip(to: Layout.PhotoRect)
+            Picture.draw(in: Layout.ImageRect)
+            if Layout.IsOverlay && (ShowText || !Layout.InfoText.isEmpty) { DrawShade(Layout.ShadeRect, Context) }
+            Context.restoreGState()
         } else if ShowPlaceholder {
             UIColor(white: 0.93, alpha: 1).setFill()
-            UIRectFill(PhotoRect)
+            UIRectFill(Layout.PhotoRect)
         }
-        if !Page.IsTitle, let Info = Page.Photo?.InfoText, !Info.isEmpty {
-            let Font = PageLayout.BodyFont(PageLayout.InfoPointSize(Info))
-            (Info as NSString).draw(
-                with: PageLayout.InfoRect(Page),
-                options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine],
-                attributes: PageLayout.Attributes(Font, PageLayout.InfoColor, Centered: true),
-                context: nil)
+        if !Layout.InfoText.isEmpty {
+            DrawText(Layout.InfoText, Layout.InfoRect, PageLayout.BodyFont(Layout.InfoPointSize), Layout.InfoColor, Centered: true)
         }
-        if !Page.Content.isEmpty {
-            let Font = PageLayout.TextFont(Page, PageLayout.FittedText(Page).PointSize)
-            (Page.Content as NSString).draw(
-                with: PageLayout.TextRect(Page),
-                options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine],
-                attributes: PageLayout.Attributes(Font, PageLayout.TextColor, Centered: Page.IsTitle),
-                context: nil)
+        if ShowText {
+            DrawText(Page.Content, Layout.TextRect, Layout.TextFont(Layout.FittedText.PointSize), Layout.TextColor, Centered: Page.IsTitle)
         }
     }
 
-    static func Thumbnail(_ Page: BookPage, BookId: UUID, Width: CGFloat) -> UIImage {
-        let Scale = Width / PageLayout.Size.width
+    private static func DrawText(_ Content: String, _ Area: CGRect, _ Font: UIFont, _ Color: UIColor, Centered: Bool) {
+        (Content as NSString).draw(
+            with: Area,
+            options: [.usesLineFragmentOrigin, .usesFontLeading, .truncatesLastVisibleLine],
+            attributes: PageLayout.Attributes(Font, Color, Centered: Centered),
+            context: nil)
+    }
+
+    private static func DrawShade(_ Area: CGRect, _ Context: CGContext) {
+        let Colors = [UIColor.black.withAlphaComponent(0).cgColor, UIColor.black.withAlphaComponent(PageLayout.ShadeStrength).cgColor]
+        guard let Shade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: Colors as CFArray, locations: [0, 1]) else { return }
+        Context.clip(to: Area)
+        Context.drawLinearGradient(Shade, start: CGPoint(x: 0, y: Area.minY), end: CGPoint(x: 0, y: Area.maxY), options: [])
+    }
+
+    static func Thumbnail(_ Layout: PageLayout, BookId: UUID, Width: CGFloat) -> UIImage {
+        let Scale = Width / Layout.Size.width
         let Format = UIGraphicsImageRendererFormat()
         Format.scale = 2
         Format.opaque = true
-        let Bounds = CGRect(x: 0, y: 0, width: Width, height: PageLayout.Size.height * Scale)
+        let Bounds = CGRect(x: 0, y: 0, width: Width, height: Layout.Size.height * Scale)
         return UIGraphicsImageRenderer(bounds: Bounds, format: Format).image { Context in
             UIColor.white.setFill()
             Context.fill(Bounds)
             Context.cgContext.scaleBy(x: Scale, y: Scale)
-            let Picture = Page.Photo.flatMap {
-                LoadImage(BookStore.PhotoUrl(BookId, $0.FileName), MaxPixel: Width * 2)
+            let Picture = Layout.Page.Photo.flatMap {
+                LoadImage(BookStore.PhotoUrl(BookId, $0.FileName), MaxPixel: Width * 2.2)
             }
-            Draw(Page, Picture: Picture, ShowPlaceholder: true)
+            Draw(Layout, Picture: Picture, ShowPlaceholder: true)
         }
     }
 }
@@ -88,7 +98,7 @@ enum PdfExporter {
             kCGPDFContextTitle as String: Item.Title,
             kCGPDFContextCreator as String: "Photobook"
         ]
-        let Renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: PageLayout.Size), format: Format)
+        let Renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: PageLayout.Size(Item.Format)), format: Format)
         var Failure: Error?
         try Renderer.writePDF(to: Target) { Context in
             for (Index, Page) in Item.Pages.enumerated() {
@@ -96,10 +106,10 @@ enum PdfExporter {
                     Context.beginPage()
                     var Picture: UIImage?
                     if let Photo = Page.Photo {
-                        Picture = LoadForPdf(BookStore.PhotoUrl(Item.id, Photo.FileName), Quality)
+                        Picture = LoadForPdf(BookStore.PhotoUrl(Item.id, Photo.FileName), Quality, Item.Format)
                         if Picture == nil { Failure = MissingPhotoError(PageNumber: Index + 1) }
                     }
-                    PageRenderer.Draw(Page, Picture: Picture, ShowPlaceholder: false)
+                    PageRenderer.Draw(PageLayout(Page, Item.Format), Picture: Picture, ShowPlaceholder: false)
                 }
             }
         }
@@ -107,13 +117,13 @@ enum PdfExporter {
         return Target
     }
 
-    private static func LoadForPdf(_ Url: URL, _ Quality: PdfQuality) -> UIImage? {
+    private static func LoadForPdf(_ Url: URL, _ Quality: PdfQuality, _ Format: PageFormat) -> UIImage? {
         switch Quality {
         case .Print:
             // Die JPEG-Datei wird unverändert in das PDF übernommen
             return UIImage(contentsOfFile: Url.path)
         case .Compact:
-            guard let Small = PageRenderer.LoadImage(Url, MaxPixel: 1400),
+            guard let Small = PageRenderer.LoadImage(Url, MaxPixel: Format == .Portrait ? 1400 : 1900),
                   let Raw = Small.jpegData(compressionQuality: 0.6) else { return nil }
             return UIImage(data: Raw)
         }

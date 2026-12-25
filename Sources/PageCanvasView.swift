@@ -12,20 +12,21 @@ struct PageCanvasView: View {
 
     var body: some View {
         GeometryReader { Proxy in
-            let Scale = max(0.1, min((Proxy.size.width - 2 * Padding) / PageLayout.Size.width,
-                                     (Proxy.size.height - 2 * Padding) / PageLayout.Size.height))
-            let PageHeight = PageLayout.Size.height * Scale
+            let Layout = PageLayout(Model.SelectedPage, Model.Current.Format)
+            let Scale = max(0.1, min((Proxy.size.width - 2 * Padding) / Layout.Size.width,
+                                     (Proxy.size.height - 2 * Padding) / Layout.Size.height))
+            let PageHeight = Layout.Size.height * Scale
             let Frame = Proxy.frame(in: .global)
             let PageTop = Frame.minY + (Proxy.size.height - PageHeight) / 2
-            let TextTop = PageTop + PageLayout.TextRect(Model.SelectedPage).minY * Scale
+            let TextTop = PageTop + Layout.TextRect.minY * Scale
             // Bei eingeblendeter Tastatur rutscht die Seite hoch: höchstens bis zum Seitenende, möglichst mit
             // sichtbarem Textanfang, immer aber so weit, dass der Cursor über der Tastatur steht
             let Longest = max(0, PageTop + PageHeight + 8 - KeyboardTop)
             let ToTextStart = max(0, TextTop - Frame.minY - 50)
             let ToCaret = TextTop + CaretBottom + 30 - KeyboardTop
             let Shift = min(Longest, max(ToTextStart, ToCaret))
-            PageView(Scale)
-                .frame(width: PageLayout.Size.width * Scale, height: PageHeight)
+            PageView(Layout, Scale)
+                .frame(width: Layout.Size.width * Scale, height: PageHeight)
                 .position(x: Proxy.size.width / 2, y: Proxy.size.height / 2 - Shift)
         }
         .clipped()
@@ -45,56 +46,69 @@ struct PageCanvasView: View {
         }
     }
 
-    private func PageView(_ Scale: CGFloat) -> some View {
-        let Page = Model.SelectedPage
-        let TextArea = PageLayout.TextRect(Page)
-        let Fitted = PageLayout.FittedText(Page)
+    private func PageView(_ Layout: PageLayout, _ Scale: CGFloat) -> some View {
+        let Page = Layout.Page
+        let TextArea = Layout.TextRect
+        let Fitted = Layout.FittedText
+        let Info = Layout.InfoText
+        let HintColor = Layout.IsOverlay ? Color.white.opacity(0.75) : Color.gray.opacity(0.6)
         return ZStack(alignment: .topLeading) {
             Color.white
                 .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
                 .onTapGesture { EndEditing() }
 
             PhotoArea(Page, Scale)
-                .Place(PageLayout.PhotoRect(Page), Scale)
+                .Place(Layout.PhotoRect, Scale)
 
-            if !Page.IsTitle, let Info = Page.Photo?.InfoText, !Info.isEmpty {
+            if Layout.IsOverlay && (Page.IsTitle || !Info.isEmpty) {
+                LinearGradient(colors: [.black.opacity(0), .black.opacity(PageLayout.ShadeStrength)], startPoint: .top, endPoint: .bottom)
+                    .allowsHitTesting(false)
+                    .Place(Layout.ShadeRect, Scale)
+            }
+
+            if !Info.isEmpty {
                 Text(Info)
-                    .font(Font(PageLayout.BodyFont(PageLayout.InfoPointSize(Info) * Scale) as CTFont))
-                    .foregroundStyle(Color(PageLayout.InfoColor))
+                    .font(Font(PageLayout.BodyFont(Layout.InfoPointSize * Scale) as CTFont))
+                    .foregroundStyle(Color(Layout.InfoColor))
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                    .Place(PageLayout.InfoRect(Page), Scale)
+                    .allowsHitTesting(false)
+                    .Place(Layout.InfoRect, Scale)
                     .accessibilityIdentifier("InfoLine")
             }
 
-            ZStack(alignment: Page.IsTitle ? .top : .topLeading) {
-                RoundedRectangle(cornerRadius: 3)
-                    .strokeBorder(Color.gray.opacity(0.3), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                    .padding(-5)
-                if Page.Content.isEmpty {
-                    Text(Page.IsTitle ? "Titel eingeben" : "Kommentar eingeben")
-                        .font(Font(PageLayout.TextFont(Page, Fitted.PointSize * Scale) as CTFont))
-                        .foregroundStyle(Color.gray.opacity(0.6))
-                        .allowsHitTesting(false)
+            if Layout.HasText {
+                ZStack(alignment: Page.IsTitle ? .top : .topLeading) {
+                    RoundedRectangle(cornerRadius: 3)
+                        .strokeBorder(HintColor.opacity(0.5), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                        .padding(-5)
+                    if Page.Content.isEmpty {
+                        Text(Page.IsTitle ? "Titel eingeben" : "Kommentar eingeben")
+                            .font(Font(Layout.TextFont(Fitted.PointSize * Scale) as CTFont))
+                            .foregroundStyle(HintColor)
+                            .allowsHitTesting(false)
+                    }
+                    PageTextView(Content: Page.Content,
+                                 TextFont: Layout.TextFont(Fitted.PointSize * Scale),
+                                 TextColor: Layout.TextColor,
+                                 Centered: Page.IsTitle,
+                                 CanScroll: Layout.Format == .Portrait,
+                                 OnChange: { Model.SetContent($0, PageId: Page.id) },
+                                 OnCaret: { NewBottom in withAnimation(.easeOut(duration: 0.2)) { CaretBottom = NewBottom } })
                 }
-                PageTextView(Content: Page.Content,
-                             TextFont: PageLayout.TextFont(Page, Fitted.PointSize * Scale),
-                             Centered: Page.IsTitle,
-                             OnChange: { Model.SetContent($0, PageId: Page.id) },
-                             OnCaret: { NewBottom in withAnimation(.easeOut(duration: 0.2)) { CaretBottom = NewBottom } })
-            }
-            .id(Page.id)
-            .Place(TextArea, Scale)
+                .id(Page.id)
+                .Place(TextArea, Scale)
 
-            if !Fitted.Fits {
-                Label("Der Text ist zu lang für die Seite und wird im PDF gekürzt.", systemImage: "exclamationmark.triangle.fill")
-                    .font(.footnote)
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(Color.orange, in: Capsule())
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                    .Place(CGRect(x: 0, y: TextArea.minY - 40, width: PageLayout.Size.width, height: 30), Scale)
+                if !Fitted.Fits {
+                    Label("Der Text ist zu lang für die Seite und wird im PDF gekürzt.", systemImage: "exclamationmark.triangle.fill")
+                        .font(.footnote)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(Color.orange, in: Capsule())
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        .Place(CGRect(x: 0, y: TextArea.minY - 40, width: Layout.Size.width, height: 30), Scale)
+                }
             }
         }
         .overlay {
@@ -157,15 +171,18 @@ private struct PagePhotoView: View {
         ZStack {
             Color(white: 0.93)
             if let Picture {
-                Image(uiImage: Picture).resizable()
+                // Füllt den Fotobereich; im Querformat können schmale Streifen links und rechts wegfallen
+                Color.clear.overlay { Image(uiImage: Picture).resizable().scaledToFill() }
             } else if Failed {
                 Label("Foto fehlt", systemImage: "exclamationmark.triangle").foregroundStyle(.gray)
             }
         }
+        .clipped()
+        .contentShape(Rectangle())
         .task(id: Url) {
             let Url = Url
             let Result = await Task.detached(priority: .userInitiated) {
-                PageRenderer.LoadImage(Url, MaxPixel: 2000)
+                PageRenderer.LoadImage(Url, MaxPixel: 2400)
             }.value
             if Task.isCancelled { return }
             Picture = Result
@@ -178,7 +195,9 @@ private struct PagePhotoView: View {
 private struct PageTextView: UIViewRepresentable {
     let Content: String
     let TextFont: UIFont
+    let TextColor: UIColor
     let Centered: Bool
+    let CanScroll: Bool
     let OnChange: (String) -> Void
     let OnCaret: (CGFloat) -> Void
 
@@ -188,7 +207,7 @@ private struct PageTextView: UIViewRepresentable {
         let Field = UITextView()
         Field.delegate = context.coordinator
         Field.backgroundColor = .clear
-        Field.textColor = PageLayout.TextColor
+        Field.isScrollEnabled = CanScroll
         Field.textAlignment = Centered ? .center : .left
         Field.textContainerInset = .zero
         Field.textContainer.lineFragmentPadding = 0
@@ -205,8 +224,18 @@ private struct PageTextView: UIViewRepresentable {
         context.coordinator.OnChange = OnChange
         context.coordinator.OnCaret = OnCaret
         if Field.font != TextFont { Field.font = TextFont }
+        if Field.textColor != TextColor {
+            Field.textColor = TextColor
+            Field.tintColor = TextColor == .white ? .white : nil
+        }
         // Während der Eingabe ist das Textfeld maßgeblich, sonst könnten bei schnellem Tippen Zeichen verloren gehen
         if !Field.isFirstResponder && Field.text != Content { Field.text = Content }
+    }
+
+    /// Die Größe gibt immer die Seite vor
+    func sizeThatFits(_ Proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
+        guard let Width = Proposal.width, let Height = Proposal.height else { return nil }
+        return CGSize(width: Width, height: Height)
     }
 
     final class Coordinator: NSObject, UITextViewDelegate {

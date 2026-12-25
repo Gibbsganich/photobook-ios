@@ -44,8 +44,8 @@ final class BookStore: ObservableObject {
 
     func Find(_ BookId: UUID) -> Book? { Books.first { $0.id == BookId } }
 
-    func Create() -> Book? {
-        let Item = Book()
+    func Create(_ Format: PageFormat) -> Book? {
+        let Item = Book(StoredFormat: Format)
         return Save(Item) ? Item : nil
     }
 

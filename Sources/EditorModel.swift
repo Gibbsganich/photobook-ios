@@ -91,19 +91,19 @@ final class EditorModel: ObservableObject {
     }
 
     func ImportAsset(_ AssetId: String, PageId: UUID) {
-        let BookId = Current.id
-        RunImport(PageId) { try await PhotoImporter.Import(AssetId: AssetId, BookId: BookId) }
+        let (BookId, MaxPixel) = (Current.id, Current.Format.MaxPixel)
+        RunImport(PageId) { try await PhotoImporter.Import(AssetId: AssetId, BookId: BookId, MaxPixel: MaxPixel) }
     }
 
     /// Abgelegtes Foto übernehmen. Ohne PageId wird eine neue Seite angelegt.
     func HandleDrop(_ Providers: [NSItemProvider], PageId: UUID?) -> Bool {
-        let BookId = Current.id
+        let (BookId, MaxPixel) = (Current.id, Current.Format.MaxPixel)
         let AssetType = AssetDrag.ContentType.identifier
         if let Provider = Providers.first(where: { $0.hasItemConformingToTypeIdentifier(AssetType) }) {
             let Target = PageId ?? AddPage()
             RunImport(Target) {
                 let Raw = try await Self.LoadData(Provider, AssetType)
-                return try await PhotoImporter.Import(AssetId: String(decoding: Raw, as: UTF8.self), BookId: BookId)
+                return try await PhotoImporter.Import(AssetId: String(decoding: Raw, as: UTF8.self), BookId: BookId, MaxPixel: MaxPixel)
             }
             return true
         }
@@ -112,7 +112,7 @@ final class EditorModel: ObservableObject {
             let Target = PageId ?? AddPage()
             RunImport(Target) {
                 let Raw = try await Self.LoadData(Provider, ImageType)
-                return try await PhotoImporter.Import(Raw: Raw, BookId: BookId)
+                return try await PhotoImporter.Import(Raw: Raw, BookId: BookId, MaxPixel: MaxPixel)
             }
             return true
         }

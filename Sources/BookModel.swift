@@ -39,13 +39,28 @@ struct BookPage: Codable, Hashable, Identifiable {
     var IsEmpty: Bool { Photo == nil && Content.isEmpty }
 }
 
+/// Seitenformat eines Fotobuchs; wird beim Anlegen festgelegt
+enum PageFormat: String, Codable, Hashable, CaseIterable, Identifiable {
+    case Portrait, Landscape
+
+    var id: String { rawValue }
+    var Title: String { self == .Portrait ? "Hochformat" : "Querformat" }
+    var Symbol: String { self == .Portrait ? "rectangle.portrait" : "rectangle" }
+    /// Längste Seite der gespeicherten Bildkopien: reicht jeweils für den Druck mit über 300 dpi
+    var MaxPixel: Int { self == .Portrait ? 3000 : 4000 }
+}
+
 struct Book: Codable, Hashable, Identifiable {
     var id = UUID()
     var FormatVersion = 1
+    /// Fehlt bei Fotobüchern aus Version 1.0, diese sind im Hochformat
+    var StoredFormat: PageFormat?
     var CreatedAt = Date()
     var ModifiedAt = Date()
     /// Die erste Seite ist immer die Titelseite
     var Pages: [BookPage] = [BookPage(IsTitle: true)]
+
+    var Format: PageFormat { StoredFormat ?? .Portrait }
 
     var Title: String {
         let Name = (Pages.first?.Content ?? "")

@@ -1,10 +1,10 @@
 # Photobook – PDF-Fotobücher auf dem iPad
 
-Fotobücher im Format **DIN A4 hoch** anlegen, bearbeiten und als PDF ausgeben.
+Fotobücher im Format **DIN A4** (hoch oder quer) anlegen, bearbeiten und als PDF ausgeben.
 
 ## Bedienung
 
-**Startseite:** Liste aller Fotobücher mit Vorschau der Titelseite. **+** legt ein neues an; je Buch gibt es Bearbeiten,
+**Startseite:** Liste aller Fotobücher mit Vorschau der Titelseite. **+** legt ein neues an (Auswahl Hoch- oder Querformat); je Buch gibt es Bearbeiten,
 Teilen und Löschen.
 
 **Bearbeiten:**
@@ -16,15 +16,19 @@ Teilen und Löschen.
   - *Antippen*: füllt eine leere Seite, sonst wird eine neue Seite mit dem Foto angelegt.
 - Foto auf der Seite gedrückt halten → „Foto entfernen“.
 
-**Seitenaufbau:** Foto (1 cm Rand, höchstens 19 cm hoch), Infozeile (Aufnahmezeit, Ort, Höhe über dem Meer), Kommentar.
+**Seitenaufbau Hochformat:** Foto (1 cm Rand, höchstens 19 cm hoch), Infozeile (Aufnahmezeit, Ort, Höhe über dem Meer), Kommentar.
 Titelseite: Foto in der Mitte, darunter der Titel in großer Schrift. Lange Texte werden automatisch etwas kleiner gesetzt.
+
+**Seitenaufbau Querformat:** Foto über die volle Seitenhöhe, die Infozeile steht in Weiß am unteren Rand auf dem Foto, kein
+Kommentar. 3:2-Fotos werden seitlich minimal beschnitten; breitere (16:9, Panorama) werden vollständig in die Breite eingepasst.
+Auf der Titelseite steht der Titel unten auf dem Foto.
 
 **PDF erstellen** zeigt das fertige PDF an (Druckqualität oder kleine Datei), zum Sichern in „Dateien“ oder Teilen.
 
 ## Technik
 
 - Jedes Fotobuch liegt im Speicher der App (`Application Support/Books/<ID>/`): `book.json` und Kopien der Fotos
-  (JPEG, längste Seite höchstens 3000 Pixel). Es bleibt bearbeitbar, auch wenn ein Foto in der Mediathek gelöscht wird.
+  (JPEG, längste Seite höchstens 3000 Pixel, im Querformat 4000). Es bleibt bearbeitbar, auch wenn ein Foto in der Mediathek gelöscht wird.
 - Ortsnamen liefert der Kartendienst von Apple; ohne Internet werden sie beim nächsten Öffnen des Fotobuchs nachgetragen.
 - `Sources/PageLayout.swift` enthält alle Maße der Seite.
 - `project.yml` – Projektbeschreibung für XcodeGen (das Xcode-Projekt wird beim Bauen erzeugt)
@@ -42,4 +46,5 @@ Datenschutzerklärung: [DATENSCHUTZ.md](DATENSCHUTZ.md)
 
 | Version | Änderungen |
 |---|---|
+| 1.1.0 | Querformat: Fotos so groß wie möglich, Infozeile auf dem Foto, kein Kommentar |
 | 1.0.0 | Erste Version: Fotobücher verwalten, Seiten bearbeiten, Fotos aus der Mediathek, Fotoinfos, PDF |

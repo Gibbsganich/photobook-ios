@@ -37,12 +37,21 @@ final class PhotobookUITests: XCTestCase {
         _ = El("PagePhoto").waitForExistence(timeout: 30)
     }
 
+    private func NewBook(_ Format: String) {
+        El("NewBook").tap()
+        let Choice = App.buttons[Format].firstMatch
+        XCTAssertTrue(Choice.waitForExistence(timeout: 30))
+        sleep(1)
+        Shot("format-\(Format)")
+        Choice.tap()
+    }
+
     private var PageCenter: XCUICoordinate { App.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.47, dy: 0.45)) }
 
     func testCreateBook() {
         XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))
         Shot("01-leer")
-        El("NewBook").tap()
+        NewBook("Hochformat")
 
         let Springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let Alert = Springboard.alerts.firstMatch
@@ -143,5 +152,39 @@ final class PhotobookUITests: XCTestCase {
         sleep(2)
         XCTAssertFalse(App.buttons["Bearbeiten"].exists)
         Shot("23-geloescht")
+    }
+
+    /// Querformat: große Fotos, Infozeile auf dem Foto, kein Kommentar
+    func testLandscapeBook() {
+        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))
+        NewBook("Querformat")
+        XCTAssertTrue(El("Photo4").waitForExistence(timeout: 90))
+        sleep(4)
+        Shot("30-quer-leer")
+        El("Photo3").tap()
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60))
+        El("PageText").tap()
+        El("PageText").typeText("Große Bilder")
+        sleep(2)
+        XCTAssertEqual(El("PageText").value as? String, "Große Bilder")
+        Shot("31-quer-titel-tastatur")
+        for Index in [3, 1, 2, 0, 4] {
+            El("AddPage").tap()
+            sleep(2)
+            XCTAssertFalse(El("PageText").exists, "Im Querformat gibt es keinen Kommentar")
+            El("Photo\(Index)").tap()
+            XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60))
+            sleep(5)
+            Shot("32-quer-foto\(Index)")
+        }
+        El("CreatePdf").tap()
+        XCTAssertTrue(App.buttons["Teilen"].waitForExistence(timeout: 60))
+        sleep(4)
+        Shot("33-quer-pdf")
+        App.buttons["Schließen"].firstMatch.tap()
+        sleep(2)
+        App.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(3)
+        Shot("34-quer-startseite")
     }
 }

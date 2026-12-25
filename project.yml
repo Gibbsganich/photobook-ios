@@ -21,7 +21,7 @@ targets:
       base:
         PRODUCT_NAME: Photobook
         PRODUCT_BUNDLE_IDENTIFIER: com.gibbsganich.photobook
-        MARKETING_VERSION: 1.0.0
+        MARKETING_VERSION: 1.1.0
         CURRENT_PROJECT_VERSION: 1
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "2"
