@@ -163,7 +163,10 @@ final class PhotobookUITests: XCTestCase {
         Shot("40-iphone-neu")
         El("PageText").tap()
         El("PageText").typeText("Baustelle Nord")
+        sleep(1)
+        XCTAssertEqual(El("PageText").value as? String, "Baustelle Nord")
         App.buttons["Fertig"].firstMatch.tap()
+        sleep(1)
 
         App.buttons["Neue Seite"].firstMatch.tap()
         sleep(2)
@@ -191,12 +194,18 @@ final class PhotobookUITests: XCTestCase {
         XCTAssertTrue(Photos.firstMatch.waitForExistence(timeout: 60), "Mediathek erscheint")
         sleep(3)
         Shot("44-iphone-mediathek")
-        Photos.element(boundBy: 1).tap()
-        Photos.element(boundBy: 2).tap()
+        for Index in [1, 2] {
+            Photos.element(boundBy: Index).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            sleep(1)
+        }
         sleep(1)
         let Add = App.buttons.matching(NSPredicate(format: "label IN {'Hinzufügen', 'Fertig', 'Add', 'Done'}")).firstMatch
-        XCTAssertTrue(Add.waitForExistence(timeout: 10))
-        Add.tap()
+        if Add.waitForExistence(timeout: 5) && Add.isHittable {
+            Add.tap()
+        } else {
+            // Häkchen oben rechts in der Auswahlansicht
+            App.coordinate(withNormalizedOffset: CGVector(dx: 0.905, dy: 0.17)).tap()
+        }
         sleep(12)
         Shot("45-iphone-gewaehlt")
         XCTAssertEqual(El("PageNumber").label, "Seite 3 von 4")

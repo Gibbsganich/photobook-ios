@@ -8,7 +8,7 @@ struct PhoneEditorView: View {
     @StateObject private var Finder = LocationFinder()
     @Environment(\.scenePhase) private var Phase
     @Environment(\.openURL) private var OpenUrl
-    @FocusState private var FocusedPage: UUID?
+    @State private var FocusedPage: UUID?
     @State private var ShowLibrary = false
     @State private var ShowCamera = false
     @State private var ShowPages = false
@@ -35,7 +35,7 @@ struct PhoneEditorView: View {
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if FocusedPage == nil { BottomBar }
+            if FocusedPage == nil { BottomBar } else { DoneBar }
         }
         .background(Color(.systemBackground))
         .navigationTitle(Model.Current.Title)
@@ -43,7 +43,7 @@ struct PhoneEditorView: View {
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button {
-                    FocusedPage = nil
+                    EndEditing()
                     ShowLibrary = true
                 } label: {
                     Label("Aus Mediathek wählen", systemImage: "photo.on.rectangle")
@@ -51,10 +51,6 @@ struct PhoneEditorView: View {
                 .accessibilityIdentifier("PickPhotos")
                 Button(action: OpenCamera) { Label("Foto aufnehmen", systemImage: "camera") }
                     .accessibilityIdentifier("TakePhoto")
-            }
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Fertig") { FocusedPage = nil }
             }
         }
         .photosPicker(isPresented: $ShowLibrary, selection: $PickedItems, maxSelectionCount: 50,
@@ -84,13 +80,26 @@ struct PhoneEditorView: View {
             Text(Model.ErrorText ?? "")
         }
         .DeletePageAlert($PageToDelete, Model)
-        .onChange(of: Model.SelectedId) { FocusedPage = nil }
+        .onChange(of: Model.SelectedId) { EndEditing() }
         .onChange(of: Phase) { if Phase != .active { Model.SaveNow() } }
         .task { Model.FindPlaces() }
         .onDisappear {
             Finder.Stop()
             Model.Close()
         }
+    }
+
+    /// Über der Tastatur
+    private var DoneBar: some View {
+        HStack {
+            Spacer()
+            Button("Fertig") { EndEditing() }
+                .fontWeight(.semibold)
+                .padding(.horizontal, 18)
+                .frame(height: 40)
+        }
+        .background(.bar)
+        .overlay(alignment: .top) { Divider() }
     }
 
     private var BottomBar: some View {
@@ -130,7 +139,7 @@ struct PhoneEditorView: View {
     }
 
     private func OpenCamera() {
-        FocusedPage = nil
+        EndEditing()
         Task {
             // Erst nach dem Standort fragen, damit sich die Abfrage nicht über die Kamera legt
             await Finder.Start()
@@ -154,13 +163,13 @@ private struct PhonePageView: View {
     let Page: BookPage
     /// Nur die gewählte Seite und ihre Nachbarn halten ihr Foto im Speicher
     let IsNear: Bool
-    var FocusedPage: FocusState<UUID?>.Binding
+    @Binding var FocusedPage: UUID?
     let OnLibrary: () -> Void
     let OnCamera: () -> Void
 
     var body: some View {
         GeometryReader { Proxy in
-            let IsTyping = FocusedPage.wrappedValue == Page.id
+            let IsTyping = FocusedPage == Page.id
             VStack(spacing: 0) {
                 PhotoPart(Fit(Proxy.size.width, Proxy.size.height * (IsTyping ? 0.4 : 0.62)))
                 TextPart
@@ -194,7 +203,7 @@ private struct PhonePageView: View {
                     Button("Foto entfernen", systemImage: "trash", role: .destructive) { Model.RemovePhoto(Page.id) }
                 }
                 .accessibilityIdentifier("PagePhoto")
-                .overlay(alignment: .bottom) { Details }
+                .overlay(alignment: .bottom) { if FocusedPage != Page.id { Details } }
                 .frame(width: Size.width, height: Size.height)
             } else if !Model.LoadingPages.contains(Page.id) {
                 HStack(spacing: 16) {
@@ -250,6 +259,7 @@ private struct PhonePageView: View {
     @ViewBuilder
     private var TextPart: some View {
         let Layout = PageLayout(Page, Model.Current.Format)
+        let Font = UIFont.preferredFont(forTextStyle: Page.IsTitle ? .title1 : .body)
         if Layout.HasText {
             VStack(spacing: 0) {
                 if !Layout.FittedText.Fits {
@@ -260,24 +270,27 @@ private struct PhonePageView: View {
                         .frame(maxWidth: .infinity)
                         .background(Color.orange)
                 }
-                TextEditor(text: Binding(get: { Page.Content }, set: { Model.SetContent($0, PageId: Page.id) }))
-                    .font(Page.IsTitle ? .title.weight(.medium) : .body)
-                    .multilineTextAlignment(Page.IsTitle ? .center : .leading)
-                    .scrollContentBackground(.hidden)
-                    .focused(FocusedPage, equals: Page.id)
-                    .accessibilityIdentifier(IsNear && Model.SelectedId == Page.id ? "PageText" : "OtherText")
+                // Gleiches Textfeld wie auf dem iPad: der TextEditor von SwiftUI verliert hier beim Tippen Zeichen
+                PageTextView(Content: Page.Content,
+                             TextFont: Font,
+                             TextColor: .label,
+                             Centered: Page.IsTitle,
+                             CanScroll: true,
+                             OnChange: { Model.SetContent($0, PageId: Page.id) },
+                             OnFocus: { HasFocus in
+                                 if HasFocus { FocusedPage = Page.id } else if FocusedPage == Page.id { FocusedPage = nil }
+                             },
+                             Identifier: Model.SelectedId == Page.id ? "PageText" : "OtherText")
                     .overlay(alignment: Page.IsTitle ? .top : .topLeading) {
                         if Page.Content.isEmpty {
                             Text(Page.IsTitle ? "Titel eingeben" : "Text eingeben")
-                                .font(Page.IsTitle ? .title.weight(.medium) : .body)
+                                .font(SwiftUI.Font(Font as CTFont))
                                 .foregroundStyle(.tertiary)
-                                .padding(.top, 8)
-                                .padding(.leading, Page.IsTitle ? 0 : 5)
                                 .allowsHitTesting(false)
                         }
                     }
-                    .padding(.horizontal, 11)
-                    .padding(.top, 6)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 14)
             }
             .frame(maxHeight: .infinity)
         } else {

@@ -194,14 +194,16 @@ struct PagePhotoView: View {
 }
 
 /// Textfeld ohne Innenabstand, damit der Umbruch genau dem PDF entspricht
-private struct PageTextView: UIViewRepresentable {
+struct PageTextView: UIViewRepresentable {
     let Content: String
     let TextFont: UIFont
     let TextColor: UIColor
     let Centered: Bool
     let CanScroll: Bool
     let OnChange: (String) -> Void
-    let OnCaret: (CGFloat) -> Void
+    var OnCaret: (CGFloat) -> Void = { _ in }
+    var OnFocus: (Bool) -> Void = { _ in }
+    var Identifier = "PageText"
 
     func makeCoordinator() -> Coordinator { Coordinator(OnChange, OnCaret) }
 
@@ -214,7 +216,6 @@ private struct PageTextView: UIViewRepresentable {
         Field.textContainerInset = .zero
         Field.textContainer.lineFragmentPadding = 0
         Field.adjustsFontForContentSizeCategory = false
-        Field.accessibilityIdentifier = "PageText"
         // Fotos sollen auch über dem Textfeld auf die Seite fallen
         for Interaction in Field.interactions where Interaction is UIDropInteraction {
             Field.removeInteraction(Interaction)
@@ -225,6 +226,8 @@ private struct PageTextView: UIViewRepresentable {
     func updateUIView(_ Field: UITextView, context: Context) {
         context.coordinator.OnChange = OnChange
         context.coordinator.OnCaret = OnCaret
+        context.coordinator.OnFocus = OnFocus
+        Field.accessibilityIdentifier = Identifier
         if Field.font != TextFont { Field.font = TextFont }
         if Field.textColor != TextColor {
             Field.textColor = TextColor
@@ -243,6 +246,7 @@ private struct PageTextView: UIViewRepresentable {
     final class Coordinator: NSObject, UITextViewDelegate {
         var OnChange: (String) -> Void
         var OnCaret: (CGFloat) -> Void
+        var OnFocus: (Bool) -> Void = { _ in }
         private var LastBottom: CGFloat = -1
 
         init(_ OnChange: @escaping (String) -> Void, _ OnCaret: @escaping (CGFloat) -> Void) {
@@ -255,7 +259,12 @@ private struct PageTextView: UIViewRepresentable {
             ReportCaret(textView)
         }
 
-        func textViewDidBeginEditing(_ textView: UITextView) { ReportCaret(textView) }
+        func textViewDidBeginEditing(_ textView: UITextView) {
+            OnFocus(true)
+            ReportCaret(textView)
+        }
+
+        func textViewDidEndEditing(_ textView: UITextView) { OnFocus(false) }
         func textViewDidChangeSelection(_ textView: UITextView) { ReportCaret(textView) }
 
         /// Erst nach dem Umbruch steht die Cursorposition fest
