@@ -1,5 +1,8 @@
 import SwiftUI
 
+@MainActor
+var IsPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+
 /// Startseite: Liste der Fotobücher
 struct BookListView: View {
     @EnvironmentObject private var Store: BookStore
@@ -16,8 +19,13 @@ struct BookListView: View {
                     } description: {
                         Text("Lege dein erstes Fotobuch an.")
                     } actions: {
-                        Menu("Neues Fotobuch") { FormatButtons }
-                            .menuStyle(.button)
+                        Group {
+                            if IsPhone {
+                                Button("Neues Fotobuch") { CreateBook(.Portrait) }
+                            } else {
+                                Menu("Neues Fotobuch") { FormatButtons }.menuStyle(.button)
+                            }
+                        }
                             .buttonStyle(.borderedProminent)
                     }
                 } else {
@@ -27,13 +35,24 @@ struct BookListView: View {
             .navigationTitle("Fotobücher")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Menu { FormatButtons } label: { Label("Neu", systemImage: "plus") }
-                        .accessibilityIdentifier("NewBook")
+                    Group {
+                        if IsPhone {
+                            // Auf dem iPhone geht es um Fotos mit Text, den gibt es nur im Hochformat
+                            Button { CreateBook(.Portrait) } label: { Label("Neu", systemImage: "plus") }
+                        } else {
+                            Menu { FormatButtons } label: { Label("Neu", systemImage: "plus") }
+                        }
+                    }
+                    .accessibilityIdentifier("NewBook")
                 }
             }
             .navigationDestination(for: UUID.self) { BookId in
                 if let Item = Store.Find(BookId) {
-                    EditorView(Item, Store: Store)
+                    if IsPhone {
+                        PhoneEditorView(Item, Store: Store)
+                    } else {
+                        EditorView(Item, Store: Store)
+                    }
                 }
             }
         }
@@ -56,10 +75,17 @@ struct BookListView: View {
         List {
             Section {
                 ForEach(Store.Books) { Item in
-                    BookRow(Item: Item,
-                            OnEdit: { Path = [Item.id] },
-                            OnShare: { BookToShare = Item },
-                            OnDelete: { BookToDelete = Item })
+                    if IsPhone {
+                        PhoneBookRow(Item: Item,
+                                     OnEdit: { Path = [Item.id] },
+                                     OnShare: { BookToShare = Item },
+                                     OnDelete: { BookToDelete = Item })
+                    } else {
+                        BookRow(Item: Item,
+                                OnEdit: { Path = [Item.id] },
+                                OnShare: { BookToShare = Item },
+                                OnDelete: { BookToDelete = Item })
+                    }
                 }
             } footer: {
                 Text("Version \(AppInfo.Version)").frame(maxWidth: .infinity).padding(.top, 12)
@@ -67,11 +93,15 @@ struct BookListView: View {
         }
     }
 
+    private func CreateBook(_ Format: PageFormat) {
+        if let Item = Store.Create(Format) { Path = [Item.id] }
+    }
+
     /// Auswahl des Formats beim Anlegen
     private var FormatButtons: some View {
         ForEach(PageFormat.allCases) { Format in
             Button {
-                if let Item = Store.Create(Format) { Path = [Item.id] }
+                CreateBook(Format)
             } label: {
                 Label(Format.Title, systemImage: Format.Symbol)
             }
@@ -117,5 +147,47 @@ private struct BookRow: View {
             .controlSize(.large)
         }
         .padding(.vertical, 10)
+    }
+}
+
+/// Schmale Zeile für das iPhone: Antippen öffnet, weitere Aktionen im Menü
+private struct PhoneBookRow: View {
+    let Item: Book
+    let OnEdit: () -> Void
+    let OnShare: () -> Void
+    let OnDelete: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button(action: OnEdit) {
+                HStack(spacing: 14) {
+                    ThumbnailView(Page: Item.Pages[0], Format: Item.Format, BookId: Item.id, Width: 64)
+                        .shadow(color: .black.opacity(0.18), radius: 3, y: 1)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(Item.Title).font(.headline).lineLimit(2)
+                        Text(Item.PageCountText).font(.subheadline).foregroundStyle(.secondary)
+                        Text(Item.ModifiedAt.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "de_DE"))))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("OpenBook")
+
+            Menu {
+                Button("Bearbeiten", systemImage: "pencil", action: OnEdit)
+                Button("Teilen", systemImage: "square.and.arrow.up", action: OnShare)
+                Button("Löschen", systemImage: "trash", role: .destructive, action: OnDelete)
+            } label: {
+                Label("Aktionen", systemImage: "ellipsis.circle")
+                    .labelStyle(.iconOnly)
+                    .font(.title3)
+                    .frame(width: 44, height: 44)
+            }
+        }
+        .padding(.vertical, 4)
     }
 }

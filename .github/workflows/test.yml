@@ -50,13 +50,23 @@ jobs:
           Run testLandscapeBook; Third=$?
           Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
           find "$Data/tmp/Export" -name "Gro*.pdf" -exec cp {} Result/Querformat.pdf \;
-          for Name in testCreateBook testReopenBook testLandscapeBook; do
+          # iPhone
+          xcrun simctl shutdown "$DEVICE"
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \\(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl bootstatus "$DEVICE" -b > /dev/null
+          xcrun simctl addmedia "$DEVICE" Tests/Photos/*.jpg
+          xcrun simctl location "$DEVICE" set 48.7758,9.1829
+          Run testPhone; Fourth=$?
+          Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
+          find "$Data/tmp/Export" -name "*.pdf" -exec cp {} Result/iPhone.pdf \;
+          find "$Data/Library/Application Support/Books" -name book.json -exec cp {} Result/iphone.json \;
+          for Name in testCreateBook testReopenBook testLandscapeBook testPhone; do
             xcrun xcresulttool export attachments --path $Name.xcresult --output-path Result/$Name
           done
           cp test.log Result/
           grep -E "ZIEHEN|Sources/.*(error|warning):|Tests/.*error|error:|Test Case|\*\* " test.log | sort -u | head -60
-          echo "Erstellen: $First, Wieder öffnen: $Second, Querformat: $Third"
-          exit $((First + Second + Third))
+          echo "Erstellen: $First, Wieder öffnen: $Second, Querformat: $Third, iPhone: $Fourth"
+          exit $((First + Second + Third + Fourth))
 
       - name: Ergebnisse bereitstellen
         if: always()

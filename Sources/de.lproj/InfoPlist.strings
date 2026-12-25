@@ -1,3 +1,5 @@
 /* Deutsche Lokalisierung: damit iOS Systemmenüs auf Deutsch anzeigt */
 "CFBundleDisplayName" = "Photobook";
 "NSPhotoLibraryUsageDescription" = "Die Fotos werden in der Fotoleiste angezeigt, damit sie in ein Fotobuch gezogen werden können.";
+"NSCameraUsageDescription" = "Mit der Kamera aufgenommene Fotos werden in das Fotobuch eingefügt.";
+"NSLocationWhenInUseUsageDescription" = "Bei Aufnahmen mit der Kamera werden Ort und Höhe in die Bilddetails geschrieben.";

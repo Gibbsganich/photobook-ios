@@ -1,6 +1,6 @@
 # Datenschutzerklärung für die App „Photobook“
 
-Stand: 24. Dezember 2026 (Version 1.0)
+Stand: 25. Dezember 2026 (Version 1.2)
 
 ## 1. Verantwortlicher
 
@@ -12,7 +12,7 @@ E-Mail: bs69@outlook.com
 
 ## 2. Grundsatz
 
-Photobook ist eine App für das iPad, mit der Fotobücher erstellt und als PDF ausgegeben werden.
+Photobook ist eine App für iPad und iPhone, mit der Fotobücher erstellt und als PDF ausgegeben werden.
 Die App ist so gebaut, dass der Anbieter **keine personenbezogenen Daten** der Nutzer erhält:
 
 - Es gibt keine Server des Anbieters, kein Benutzerkonto und keine Registrierung.
@@ -21,7 +21,8 @@ Die App ist so gebaut, dass der Anbieter **keine personenbezogenen Daten** der N
 
 ## 3. Zugriff auf Fotos
 
-Mit Erlaubnis des Nutzers zeigt die App die Fotomediathek an. Die Erlaubnis kann auf einzelne Fotos beschränkt und in den
+Auf dem iPad zeigt die App mit Erlaubnis des Nutzers die Fotomediathek an. Auf dem iPhone wählt der Nutzer die Fotos in der
+Auswahlansicht von iOS aus; die App erhält dort nur die ausgewählten Fotos. Die Erlaubnis kann auf einzelne Fotos beschränkt und in den
 Einstellungen von iPadOS jederzeit widerrufen werden. Die App verändert oder löscht nichts in der Mediathek. Nur von Fotos,
 die der Nutzer in ein Fotobuch übernimmt, legt sie eine Kopie an. Fotos, die nur in iCloud liegen, lädt iPadOS dafür
 aus dem iCloud-Konto des Nutzers.
@@ -30,7 +31,12 @@ aus dem iCloud-Konto des Nutzers.
 
 Aus den übernommenen Fotos liest die App Aufnahmezeit, Koordinaten und Höhe aus und speichert sie im Fotobuch. Um den Ortsnamen
 zu ermitteln, werden die **Koordinaten des Fotos** (nicht das Foto selbst) an den Kartendienst von Apple übertragen.
-Diese Verarbeitung erfolgt durch Apple in eigener Verantwortung. Der aktuelle Standort des Geräts wird nicht abgefragt.
+Diese Verarbeitung erfolgt durch Apple in eigener Verantwortung.
+
+Auf dem iPhone können Fotos auch mit der **Kamera** aufgenommen werden. Sie werden nur im Fotobuch gespeichert, nicht in der
+Fotomediathek. Mit Erlaubnis des Nutzers fragt die App dabei den **aktuellen Standort** ab, um Ort und Höhe in die Bilddetails
+zu schreiben. Das geschieht nur im Zusammenhang mit einer Aufnahme, nicht im Hintergrund. Ohne die Erlaubnis bleiben diese
+Angaben leer. Beide Erlaubnisse können in den Einstellungen von iOS jederzeit widerrufen werden.
 
 ## 5. PDF sichern und teilen
 

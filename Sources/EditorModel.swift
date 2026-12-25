@@ -1,4 +1,6 @@
 import SwiftUI
+import PhotosUI
+import CoreLocation
 import UniformTypeIdentifiers
 
 /// Zustand des gerade bearbeiteten Fotobuchs; Änderungen werden automatisch gespeichert
@@ -84,10 +86,42 @@ final class EditorModel: ObservableObject {
 
     /// Antippen: leere Seite füllen, sonst neue Seite mit dem Foto anlegen
     func UsePhoto(_ AssetId: String) {
+        ImportAsset(AssetId, PageId: FreePage())
+    }
+
+    private func FreePage() -> UUID {
         let Page = SelectedPage
-        let IsFree = Page.Photo == nil && !LoadingPages.contains(Page.id)
-        let Target = IsFree ? Page.id : AddPage()
-        ImportAsset(AssetId, PageId: Target)
+        return Page.Photo == nil && !LoadingPages.contains(Page.id) ? Page.id : AddPage()
+    }
+
+    /// iPhone: ein oder mehrere Fotos aus der Mediathek, je Foto eine Seite in der gewählten Reihenfolge
+    func AddPicked(_ Items: [PhotosPickerItem]) {
+        let (BookId, MaxPixel) = (Current.id, Current.Format.MaxPixel)
+        let Jobs = Items.map { Item in
+            let PageId = FreePage()
+            return (PageId: PageId, Token: Reserve(PageId), Item: Item)
+        }
+        if let First = Jobs.first { SelectedId = First.PageId }
+        // Nacheinander, damit viele große Fotos nicht gleichzeitig im Speicher liegen
+        Task {
+            for Job in Jobs {
+                await Import(Job.PageId, Job.Token) {
+                    guard let Raw = try await Job.Item.loadTransferable(type: Data.self) else {
+                        throw PhotoImportError(Message: "Das Foto konnte nicht geladen werden.")
+                    }
+                    return try await PhotoImporter.Import(Raw: Raw, BookId: BookId, MaxPixel: MaxPixel)
+                }
+            }
+        }
+    }
+
+    /// iPhone: Aufnahme mit der Kamera, Zeit und Standort stammen vom Gerät
+    func AddCapture(_ Picture: UIImage, TakenAt: Date, FindLocation: @escaping () async -> CLLocation?) {
+        let (BookId, MaxPixel) = (Current.id, Current.Format.MaxPixel)
+        RunImport(FreePage()) {
+            let Location = await FindLocation()
+            return try await PhotoImporter.Import(Picture: Picture, TakenAt: TakenAt, Location: Location, BookId: BookId, MaxPixel: MaxPixel)
+        }
     }
 
     func ImportAsset(_ AssetId: String, PageId: UUID) {
@@ -132,27 +166,35 @@ final class EditorModel: ObservableObject {
     }
 
     private func RunImport(_ PageId: UUID, _ Work: @escaping () async throws -> PagePhoto) {
+        let Token = Reserve(PageId)
+        Task { await Import(PageId, Token, Work) }
+    }
+
+    /// Kennzeichnet eine Seite als ladend
+    private func Reserve(_ PageId: UUID) -> UUID {
         let Token = UUID()
         ImportTokens[PageId] = Token
         LoadingPages.insert(PageId)
-        Task {
-            var Loaded: PagePhoto?
-            var Failure: Error?
-            do { Loaded = try await Work() } catch { Failure = error }
-            // Inzwischen durch ein anderes Foto ersetzt oder entfernt
-            guard ImportTokens[PageId] == Token else {
-                if ImportTokens[PageId] == nil { LoadingPages.remove(PageId) }
-                return
-            }
-            ImportTokens[PageId] = nil
-            LoadingPages.remove(PageId)
-            if let Failure {
-                ErrorText = Failure.localizedDescription
-            } else if let Loaded, let Index = Current.Pages.firstIndex(where: { $0.id == PageId }) {
-                Current.Pages[Index].Photo = Loaded
-                MarkChanged()
-                FindPlaces()
-            }
+        return Token
+    }
+
+    private func Import(_ PageId: UUID, _ Token: UUID, _ Work: () async throws -> PagePhoto) async {
+        var Loaded: PagePhoto?
+        var Failure: Error?
+        do { Loaded = try await Work() } catch { Failure = error }
+        // Inzwischen durch ein anderes Foto ersetzt oder entfernt
+        guard ImportTokens[PageId] == Token else {
+            if ImportTokens[PageId] == nil { LoadingPages.remove(PageId) }
+            return
+        }
+        ImportTokens[PageId] = nil
+        LoadingPages.remove(PageId)
+        if let Failure {
+            ErrorText = Failure.localizedDescription
+        } else if let Loaded, let Index = Current.Pages.firstIndex(where: { $0.id == PageId }) {
+            Current.Pages[Index].Photo = Loaded
+            MarkChanged()
+            FindPlaces()
         }
     }
 

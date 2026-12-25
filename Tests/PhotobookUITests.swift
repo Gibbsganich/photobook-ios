@@ -6,7 +6,7 @@ final class PhotobookUITests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = true
-        XCUIDevice.shared.orientation = .landscapeLeft
+        if UIDevice.current.userInterfaceIdiom == .pad { XCUIDevice.shared.orientation = .landscapeLeft }
         App = XCUIApplication()
         App.launchArguments = ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         App.launch()
@@ -152,6 +152,74 @@ final class PhotobookUITests: XCTestCase {
         sleep(2)
         XCTAssertFalse(App.buttons["Bearbeiten"].exists)
         Shot("23-geloescht")
+    }
+
+    /// iPhone: Aufnahme (im Simulator ein Beispielbild), Text, Auswahl aus der Mediathek, Übersicht, PDF
+    func testPhone() {
+        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))
+        El("NewBook").tap()
+        XCTAssertTrue(El("TakePhoto").waitForExistence(timeout: 30))
+        sleep(2)
+        Shot("40-iphone-neu")
+        El("PageText").tap()
+        El("PageText").typeText("Baustelle Nord")
+        App.buttons["Fertig"].firstMatch.tap()
+
+        App.buttons["Neue Seite"].firstMatch.tap()
+        sleep(2)
+        El("TakePhoto").tap()
+        let Alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if Alert.waitForExistence(timeout: 10) {
+            Shot("41-iphone-standort")
+            Alert.buttons.element(boundBy: 1).tap()
+        }
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60), "Aufnahme erscheint")
+        sleep(6)
+        El("PageText").tap()
+        let Comment = "Riss an der Nordwand, etwa zwei Meter lang. Der Putz ist an mehreren Stellen abgeplatzt."
+        El("PageText").typeText(Comment)
+        sleep(2)
+        XCTAssertEqual(El("PageText").value as? String, Comment, "Kein Zeichen darf verloren gehen")
+        Shot("42-iphone-tastatur")
+        App.buttons["Fertig"].firstMatch.tap()
+        sleep(2)
+        Shot("43-iphone-aufnahme")
+
+        // Mehrere Fotos aus der Mediathek
+        El("PickPhotos").tap()
+        let Photos = App.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info'"))
+        XCTAssertTrue(Photos.firstMatch.waitForExistence(timeout: 60), "Mediathek erscheint")
+        sleep(3)
+        Shot("44-iphone-mediathek")
+        Photos.element(boundBy: 1).tap()
+        Photos.element(boundBy: 2).tap()
+        sleep(1)
+        let Add = App.buttons.matching(NSPredicate(format: "label IN {'Hinzufügen', 'Fertig', 'Add', 'Done'}")).firstMatch
+        XCTAssertTrue(Add.waitForExistence(timeout: 10))
+        Add.tap()
+        sleep(12)
+        Shot("45-iphone-gewaehlt")
+        XCTAssertEqual(El("PageNumber").label, "Seite 3 von 4")
+        App.swipeLeft()
+        sleep(3)
+        XCTAssertEqual(El("PageNumber").label, "Seite 4 von 4")
+        Shot("46-iphone-gewischt")
+        App.buttons["Seitenübersicht"].firstMatch.tap()
+        XCTAssertTrue(El("Row3").waitForExistence(timeout: 20))
+        sleep(2)
+        Shot("47-iphone-uebersicht")
+        El("Row1").tap()
+        sleep(2)
+        XCTAssertEqual(El("PageNumber").label, "Seite 2 von 4")
+        App.buttons["PDF erstellen"].firstMatch.tap()
+        XCTAssertTrue(App.buttons["Schließen"].waitForExistence(timeout: 60))
+        sleep(5)
+        Shot("48-iphone-pdf")
+        App.buttons["Schließen"].firstMatch.tap()
+        sleep(2)
+        App.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(3)
+        Shot("49-iphone-startseite")
     }
 
     /// Querformat: große Fotos, Infozeile auf dem Foto, kein Kommentar

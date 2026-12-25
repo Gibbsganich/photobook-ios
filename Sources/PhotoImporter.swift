@@ -1,4 +1,4 @@
-import Foundation
+import UIKit
 import Photos
 import ImageIO
 import UniformTypeIdentifiers
@@ -29,6 +29,16 @@ enum PhotoImporter {
     static func Import(Raw: Data, BookId: UUID, MaxPixel: Int) async throws -> PagePhoto {
         try await Task.detached(priority: .userInitiated) {
             try Store(Raw, BookId: BookId, MaxPixel: MaxPixel, AssetDate: nil, AssetLocation: nil)
+        }.value
+    }
+
+    /// Für Aufnahmen mit der Kamera der App
+    static func Import(Picture: UIImage, TakenAt: Date, Location: CLLocation?, BookId: UUID, MaxPixel: Int) async throws -> PagePhoto {
+        try await Task.detached(priority: .userInitiated) {
+            guard let Raw = Picture.jpegData(compressionQuality: 0.95) else {
+                throw PhotoImportError(Message: "Die Aufnahme konnte nicht gespeichert werden.")
+            }
+            return try Store(Raw, BookId: BookId, MaxPixel: MaxPixel, AssetDate: TakenAt, AssetLocation: Location)
         }.value
     }
 

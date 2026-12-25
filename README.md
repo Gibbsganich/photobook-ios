@@ -1,4 +1,4 @@
-# Photobook – PDF-Fotobücher auf dem iPad
+# Photobook – PDF-Fotobücher auf iPad und iPhone
 
 Fotobücher im Format **DIN A4** (hoch oder quer) anlegen, bearbeiten und als PDF ausgeben.
 
@@ -25,6 +25,17 @@ Auf der Titelseite steht der Titel unten auf dem Foto.
 
 **PDF erstellen** zeigt das fertige PDF an (Druckqualität oder kleine Datei), zum Sichern in „Dateien“ oder Teilen.
 
+## iPhone
+
+Für die Fotodokumentation unterwegs, nur im Hochformat des Geräts. Jede Seite füllt den Bildschirm: oben das Foto mit den
+Bilddetails am unteren Rand, darunter der Text. Wischen wechselt die Seite.
+
+- **Oben rechts:** Fotos aus der Mediathek wählen (auch mehrere, je Foto eine Seite) oder mit der Kamera aufnehmen.
+  Ort und Höhe einer Aufnahme stammen vom Standort des iPhones. Aufnahmen liegen nur im Fotobuch, nicht in der Mediathek.
+- **Unten:** Seitenübersicht (verschieben, löschen), Seite löschen, PDF erstellen, neue Seite.
+- Neue Bücher sind im Hochformat, weil nur dieses einen Textbereich hat. Das PDF sieht aus wie auf dem iPad.
+- Fotobücher werden zwischen iPhone und iPad nicht abgeglichen.
+
 ## Technik
 
 - Jedes Fotobuch liegt im Speicher der App (`Application Support/Books/<ID>/`): `book.json` und Kopien der Fotos
@@ -46,5 +57,6 @@ Datenschutzerklärung: [DATENSCHUTZ.md](DATENSCHUTZ.md)
 
 | Version | Änderungen |
 |---|---|
+| 1.2.0 | iPhone-Fassung für Fotodokumentation unterwegs, mit Kamera und Mehrfachauswahl |
 | 1.1.0 | Querformat: Fotos so groß wie möglich, Infozeile auf dem Foto, kein Kommentar |
 | 1.0.0 | Erste Version: Fotobücher verwalten, Seiten bearbeiten, Fotos aus der Mediathek, Fotoinfos, PDF |

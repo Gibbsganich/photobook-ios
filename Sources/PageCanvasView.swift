@@ -162,8 +162,10 @@ private extension View {
     }
 }
 
-private struct PagePhotoView: View {
+/// Lädt und zeigt ein Foto aus dem Fotobuch
+struct PagePhotoView: View {
     let Url: URL
+    var MaxPixel: CGFloat = 2400
     @State private var Picture: UIImage?
     @State private var Failed = false
 
@@ -180,9 +182,9 @@ private struct PagePhotoView: View {
         .clipped()
         .contentShape(Rectangle())
         .task(id: Url) {
-            let Url = Url
+            let (Url, MaxPixel) = (Url, MaxPixel)
             let Result = await Task.detached(priority: .userInitiated) {
-                PageRenderer.LoadImage(Url, MaxPixel: 2400)
+                PageRenderer.LoadImage(Url, MaxPixel: MaxPixel)
             }.value
             if Task.isCancelled { return }
             Picture = Result
