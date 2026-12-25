@@ -48,3 +48,14 @@ for App in Apps:
         GroupBuilds = Get(f"betaGroups/{G['id']}/builds")["data"]
         print(" ", G["attributes"]["name"], "– Tester:", [T["attributes"].get("email") for T in Testers],
               "– Builds:", [X["attributes"]["version"] for X in GroupBuilds])
+
+# App-ID und iCloud-Einrichtung (nur lesend)
+for Id in Get("bundleIds", **{"filter[identifier]": BundleId, "limit": 20})["data"]:
+    if Id["attributes"]["identifier"] != BundleId:
+        continue
+    print("App-ID:", Id["attributes"]["identifier"], Id["attributes"]["name"])
+    for C in Get(f"bundleIds/{Id['id']}/bundleIdCapabilities")["data"]:
+        print("  Funktion:", C["attributes"]["capabilityType"], C["attributes"].get("settings"))
+    for P in Get(f"bundleIds/{Id['id']}/profiles")["data"]:
+        A = P["attributes"]
+        print("  Profil:", A["name"], A["profileType"], A["profileState"], A["createdDate"])
