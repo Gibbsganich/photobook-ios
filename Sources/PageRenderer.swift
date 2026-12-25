@@ -24,7 +24,7 @@ enum PageRenderer {
             Context.saveGState()
             Context.clip(to: Layout.PhotoRect)
             Picture.draw(in: Layout.ImageRect)
-            if Layout.IsOverlay && (ShowText || !Layout.InfoText.isEmpty) { DrawShade(Layout.ShadeRect, Context) }
+            if Layout.IsOverlay && (ShowText || !Layout.InfoText.isEmpty) { ShadePicture.draw(in: Layout.ShadeRect) }
             Context.restoreGState()
         } else if ShowPlaceholder {
             UIColor(white: 0.93, alpha: 1).setFill()
@@ -46,12 +46,20 @@ enum PageRenderer {
             context: nil)
     }
 
-    private static func DrawShade(_ Area: CGRect, _ Context: CGContext) {
-        let Colors = [UIColor.black.withAlphaComponent(0).cgColor, UIColor.black.withAlphaComponent(PageLayout.ShadeStrength).cgColor]
-        guard let Shade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: Colors as CFArray, locations: [0, 1]) else { return }
-        Context.clip(to: Area)
-        Context.drawLinearGradient(Shade, start: CGPoint(x: 0, y: Area.minY), end: CGPoint(x: 0, y: Area.maxY), options: [])
-    }
+    /// Verlauf als kleines Bild: Transparenz in gezeichneten Verläufen geht im PDF verloren (schwarzer Balken)
+    private static let ShadePicture: UIImage = {
+        let Format = UIGraphicsImageRendererFormat()
+        Format.scale = 1
+        Format.opaque = false
+        Format.preferredRange = .standard
+        let Steps = 256
+        return UIGraphicsImageRenderer(size: CGSize(width: 4, height: Steps), format: Format).image { Context in
+            for Step in 0..<Steps {
+                UIColor.black.withAlphaComponent(PageLayout.ShadeStrength * CGFloat(Step) / CGFloat(Steps - 1)).setFill()
+                Context.fill(CGRect(x: 0, y: Step, width: 4, height: 1))
+            }
+        }
+    }()
 
     static func Thumbnail(_ Layout: PageLayout, BookId: UUID, Width: CGFloat) -> UIImage {
         let Scale = Width / Layout.Size.width
