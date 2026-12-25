@@ -193,8 +193,11 @@ final class CloudSync: ObservableObject {
 
     private func CheckAccount(_ Token: any NSCoding & NSCopying & NSObjectProtocol) {
         let Key = "CloudAccount"
-        let Previous = UserDefaults.standard.data(forKey: Key)
-            .flatMap { try? NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSData.self, NSObject.self], from: $0) } as? NSObjectProtocol
+        var Previous: NSObjectProtocol?
+        if let Raw = UserDefaults.standard.data(forKey: Key), let Reader = try? NSKeyedUnarchiver(forReadingFrom: Raw) {
+            Reader.requiresSecureCoding = false
+            Previous = Reader.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? NSObjectProtocol
+        }
         if let Previous, !Previous.isEqual(Token) { BookStore.Records.Reset() }
         if let Raw = try? NSKeyedArchiver.archivedData(withRootObject: Token, requiringSecureCoding: false) {
             UserDefaults.standard.set(Raw, forKey: Key)
@@ -239,8 +242,7 @@ final class CloudSync: ObservableObject {
     /// Beim Verlassen der App: angefangene Änderungen noch an iCloud übergeben
     func RunBeforeSuspension() {
         let App = UIApplication.shared
-        var Ticket = UIBackgroundTaskIdentifier.invalid
-        Ticket = App.beginBackgroundTask { App.endBackgroundTask(Ticket) }
+        let Ticket = App.beginBackgroundTask()
         Task {
             await Run()
             App.endBackgroundTask(Ticket)

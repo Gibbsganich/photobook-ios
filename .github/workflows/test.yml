@@ -10,6 +10,16 @@ permissions:
   contents: write
 
 jobs:
+  sync:
+    # Regeln des iCloud-Abgleichs; braucht keinen Mac
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regeln des Abgleichs prüfen
+        run: |
+          swiftc -o synctest Sources/BookModel.swift Sources/SyncEngine.swift Tests/Sync/main.swift
+          ./synctest
+
   test:
     # Mehrere Rechnertypen, weil bei GitHub zeitweise nicht alle verfügbar sind
     strategy:
@@ -23,11 +33,6 @@ jobs:
 
       - name: Xcode-Projekt erzeugen
         run: brew install xcodegen && xcodegen generate
-
-      - name: Regeln des Abgleichs prüfen
-        run: |
-          swiftc -o synctest Sources/BookModel.swift Sources/SyncEngine.swift Tests/Sync/main.swift
-          ./synctest
 
       - name: iPad starten und Testfotos laden
         run: |
