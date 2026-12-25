@@ -113,6 +113,7 @@ final class CloudSync: ObservableObject {
     private var ScheduleTask: Task<Void, Never>?
     private var IsRunning = false
     private var NeedsRun = false
+    private var BackgroundTicket = UIBackgroundTaskIdentifier.invalid
 
     init(_ Store: BookStore) {
         self.Store = Store
@@ -241,12 +242,20 @@ final class CloudSync: ObservableObject {
 
     /// Beim Verlassen der App: angefangene Änderungen noch an iCloud übergeben
     func RunBeforeSuspension() {
-        let App = UIApplication.shared
-        let Ticket = App.beginBackgroundTask()
+        guard Engine != nil, BackgroundTicket == .invalid else { return }
+        BackgroundTicket = UIApplication.shared.beginBackgroundTask { [weak self] in
+            MainActor.assumeIsolated { self?.EndBackground() }
+        }
         Task {
             await Run()
-            App.endBackgroundTask(Ticket)
+            EndBackground()
         }
+    }
+
+    private func EndBackground() {
+        guard BackgroundTicket != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(BackgroundTicket)
+        BackgroundTicket = .invalid
     }
 
     func Run() async {
