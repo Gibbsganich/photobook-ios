@@ -60,6 +60,10 @@ jobs:
           Run testLandscapeBook; Third=$?
           Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
           find "$Data/tmp/Export" -name "Gro*.pdf" -exec cp {} Result/Querformat.pdf \;
+          Run testFullBook; Full=$?
+          Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
+          find "$Data/tmp/Export" -name "Randlos.pdf" -exec cp {} Result/ \;
+          find "$Data/tmp/Export" -name "Hafen.pdf" -exec cp {} Result/ \;
           rm -rf /tmp/photobook-sync; mkdir -p /tmp/photobook-sync
           Run testSyncSend; Fifth=$?
           # iPhone
@@ -74,13 +78,13 @@ jobs:
           Data=$(xcrun simctl get_app_container "$DEVICE" com.gibbsganich.photobook data)
           find "$Data/tmp/Export" -name "*.pdf" -exec cp {} Result/iPhone.pdf \;
           find "$Data/Library/Application Support/Books" -name book.json -exec cp {} Result/iphone.json \;
-          for Name in testCreateBook testReopenBook testLandscapeBook testPhone testSyncSend testSyncReceive; do
+          for Name in testCreateBook testReopenBook testLandscapeBook testFullBook testPhone testSyncSend testSyncReceive; do
             xcrun xcresulttool export attachments --path $Name.xcresult --output-path Result/$Name
           done
           cp test.log Result/
           grep -E "ZIEHEN|Sources/.*(error|warning):|Tests/.*error|error:|Test Case|\*\* " test.log | sort -u | head -60
-          echo "Erstellen: $First, Wieder öffnen: $Second, Querformat: $Third, iPhone: $Fourth, Senden: $Fifth, Empfangen: $Sixth"
-          exit $((First + Second + Third + Fourth + Fifth + Sixth))
+          echo "Erstellen: $First, Wieder öffnen: $Second, Querformat: $Third, Randlos: $Full, iPhone: $Fourth, Senden: $Fifth, Empfangen: $Sixth"
+          exit $((First + Second + Third + Full + Fourth + Fifth + Sixth))
 
       - name: Ergebnisse bereitstellen
         if: always()

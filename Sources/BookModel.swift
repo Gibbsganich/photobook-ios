@@ -41,11 +41,27 @@ struct BookPage: Codable, Hashable, Identifiable {
 
 /// Seitenformat eines Fotobuchs; wird beim Anlegen festgelegt
 enum PageFormat: String, Codable, Hashable, CaseIterable, Identifiable {
-    case Portrait, Landscape
+    case Portrait, PortraitFull, Landscape
 
     var id: String { rawValue }
-    var Title: String { self == .Portrait ? "Hochformat" : "Querformat" }
-    var Symbol: String { self == .Portrait ? "rectangle.portrait" : "rectangle" }
+    var IsLandscape: Bool { self == .Landscape }
+
+    var Title: String {
+        switch self {
+        case .Portrait: return "Hochformat"
+        case .PortraitFull: return "Hochformat randlos"
+        case .Landscape: return "Querformat"
+        }
+    }
+
+    var Symbol: String {
+        switch self {
+        case .Portrait: return "rectangle.portrait"
+        case .PortraitFull: return "rectangle.portrait.tophalf.inset.filled"
+        case .Landscape: return "rectangle"
+        }
+    }
+
     /// Längste Seite der gespeicherten Bildkopien: reicht jeweils für den Druck mit über 300 dpi
     var MaxPixel: Int { self == .Portrait ? 3000 : 4000 }
 }

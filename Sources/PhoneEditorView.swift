@@ -339,7 +339,7 @@ private struct PhonePagesView: View {
         } label: {
             HStack(spacing: 14) {
                 ThumbnailView(Page: Page, Format: Model.Current.Format, BookId: Model.Current.id,
-                              Width: Model.Current.Format == .Portrait ? 60 : 84)
+                              Width: Model.Current.Format.IsLandscape ? 84 : 60)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Page.IsTitle ? "Titelseite" : "Seite \(Index + 1)").font(.headline)
                     if !Page.Content.isEmpty { Text(Page.Content).font(.subheadline).lineLimit(2) }

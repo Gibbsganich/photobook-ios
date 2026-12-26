@@ -126,7 +126,7 @@ private struct BookRow: View {
             Button(action: OnEdit) {
                 HStack(spacing: 20) {
                     ThumbnailView(Page: Item.Pages[0], Format: Item.Format, BookId: Item.id,
-                                  Width: Item.Format == .Portrait ? 110 : 150)
+                                  Width: Item.Format.IsLandscape ? 150 : 110)
                         .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
                         .frame(width: 150)
                     VStack(alignment: .leading, spacing: 6) {

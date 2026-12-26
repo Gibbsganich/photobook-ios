@@ -121,7 +121,7 @@ struct PageStripView: View {
         let IsSelected = Page.id == Model.SelectedId
         return VStack(spacing: 5) {
             ThumbnailView(Page: Page, Format: Model.Current.Format, BookId: Model.Current.id,
-                          Width: Model.Current.Format == .Portrait ? 116 : 144)
+                          Width: Model.Current.Format.IsLandscape ? 144 : 116)
                 .padding(3)
                 .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(IsSelected ? Color.accentColor : .clear, lineWidth: 3))
             Text(Page.IsTitle ? "Titelseite" : "Seite \(Index + 1)")

@@ -24,7 +24,7 @@ enum PageRenderer {
             Context.saveGState()
             Context.clip(to: Layout.PhotoRect)
             Picture.draw(in: Layout.ImageRect)
-            if Layout.IsOverlay && (ShowText || !Layout.InfoText.isEmpty) { ShadePicture.draw(in: Layout.ShadeRect) }
+            if Layout.HasShade { ShadePicture.draw(in: Layout.ShadeRect) }
             Context.restoreGState()
         } else if ShowPlaceholder {
             UIColor(white: 0.93, alpha: 1).setFill()

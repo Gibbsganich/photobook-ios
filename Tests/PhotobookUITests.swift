@@ -274,6 +274,52 @@ final class PhotobookUITests: XCTestCase {
         Shot("49-iphone-startseite")
     }
 
+    /// Hochformat randlos: Foto über die ganze Breite, Kommentar im Rest der Seite
+    func testFullBook() {
+        XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))
+        NewBook("Hochformat randlos")
+        XCTAssertTrue(El("Photo4").waitForExistence(timeout: 90))
+        sleep(4)
+        Shot("60-randlos-leer")
+        El("Photo3").tap()
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60))
+        El("PageText").tap()
+        El("PageText").typeText("Randlos")
+        let Comment = "Ein Kommentar unter dem randlosen Foto. Er ist lang genug, um auch unter einem hochkant aufgenommenen Foto zwei Zeilen zu füllen."
+        for Index in [3, 1, 2, 0] {
+            El("AddPage").tap()
+            sleep(2)
+            El("Photo\(Index)").tap()
+            XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60))
+            sleep(5)
+            El("PageText").tap()
+            El("PageText").typeText(Comment)
+            sleep(2)
+            XCTAssertEqual(El("PageText").value as? String, Comment, "Kein Zeichen darf verloren gehen")
+            Shot("61-randlos-foto\(Index)")
+        }
+        El("CreatePdf").tap()
+        XCTAssertTrue(App.buttons["Teilen"].waitForExistence(timeout: 60))
+        sleep(4)
+        Shot("62-randlos-pdf")
+        App.buttons["Schließen"].firstMatch.tap()
+        // Zweites Buch: Titelseite mit hochkant aufgenommenem Foto
+        sleep(2)
+        App.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(2)
+        NewBook("Hochformat randlos")
+        XCTAssertTrue(El("Photo2").waitForExistence(timeout: 60))
+        El("Photo2").tap()
+        XCTAssertTrue(El("PagePhoto").waitForExistence(timeout: 60))
+        El("PageText").tap()
+        El("PageText").typeText("Hafen")
+        sleep(5)
+        Shot("63-randlos-titel-hoch")
+        El("CreatePdf").tap()
+        XCTAssertTrue(App.buttons["Teilen"].waitForExistence(timeout: 60))
+        sleep(4)
+    }
+
     /// Querformat: große Fotos, Infozeile auf dem Foto, kein Kommentar
     func testLandscapeBook() {
         XCTAssertTrue(El("NewBook").waitForExistence(timeout: 60))

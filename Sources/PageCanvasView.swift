@@ -51,7 +51,7 @@ struct PageCanvasView: View {
         let TextArea = Layout.TextRect
         let Fitted = Layout.FittedText
         let Info = Layout.InfoText
-        let HintColor = Layout.IsOverlay ? Color.white.opacity(0.75) : Color.gray.opacity(0.6)
+        let HintColor = Layout.IsTextOnPhoto ? Color.white.opacity(0.75) : Color.gray.opacity(0.6)
         return ZStack(alignment: .topLeading) {
             Color.white
                 .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
@@ -60,7 +60,7 @@ struct PageCanvasView: View {
             PhotoArea(Page, Scale)
                 .Place(Layout.PhotoRect, Scale)
 
-            if Layout.IsOverlay && (Page.IsTitle || !Info.isEmpty) {
+            if Layout.HasShade || (Page.IsTitle && Layout.IsTextOnPhoto) {
                 LinearGradient(colors: [.black.opacity(0), .black.opacity(PageLayout.ShadeStrength)], startPoint: .top, endPoint: .bottom)
                     .allowsHitTesting(false)
                     .Place(Layout.ShadeRect, Scale)
@@ -92,7 +92,7 @@ struct PageCanvasView: View {
                                  TextFont: Layout.TextFont(Fitted.PointSize * Scale),
                                  TextColor: Layout.TextColor,
                                  Centered: Page.IsTitle,
-                                 CanScroll: Layout.Format == .Portrait,
+                                 CanScroll: !Layout.TextGrowsUp,
                                  OnChange: { Model.SetContent($0, PageId: Page.id) },
                                  OnCaret: { NewBottom in withAnimation(.easeOut(duration: 0.2)) { CaretBottom = NewBottom } })
                 }

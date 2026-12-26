@@ -4,7 +4,7 @@ Fotobücher im Format **DIN A4** (hoch oder quer) anlegen, bearbeiten und als PD
 
 ## Bedienung
 
-**Startseite:** Liste aller Fotobücher mit Vorschau der Titelseite. **+** legt ein neues an (Auswahl Hoch- oder Querformat); je Buch gibt es Bearbeiten,
+**Startseite:** Liste aller Fotobücher mit Vorschau der Titelseite. **+** legt ein neues an (Auswahl Hochformat, Hochformat randlos oder Querformat); je Buch gibt es Bearbeiten,
 Teilen und Löschen.
 
 **Bearbeiten:**
@@ -18,6 +18,10 @@ Teilen und Löschen.
 
 **Seitenaufbau Hochformat:** Foto (1 cm Rand, höchstens 19 cm hoch), Infozeile (Aufnahmezeit, Ort, Höhe über dem Meer), Kommentar.
 Titelseite: Foto in der Mitte, darunter der Titel in großer Schrift. Lange Texte werden automatisch etwas kleiner gesetzt.
+
+**Seitenaufbau Hochformat randlos:** Foto oben ohne Rand über die ganze Seitenbreite, die Infozeile steht in Weiß auf dem Foto,
+darunter der Kommentar im verbleibenden Platz. 2:3-Fotos (hochkant) werden oben und unten leicht beschnitten, noch schmalere
+(9:16) vollständig mit seitlichem Rand gezeigt. Auf der Titelseite steht der Titel unter dem Foto, bei hohen Fotos darauf.
 
 **Seitenaufbau Querformat:** Foto über die volle Seitenhöhe, die Infozeile steht in Weiß am unteren Rand auf dem Foto, kein
 Kommentar. 3:2-Fotos werden seitlich minimal beschnitten; breitere (16:9, Panorama) werden vollständig in die Breite eingepasst.
@@ -50,7 +54,7 @@ und enthält den Schalter zum Ausschalten.
 ## Technik
 
 - Jedes Fotobuch liegt im Speicher der App (`Application Support/Books/<ID>/`): `book.json` und Kopien der Fotos
-  (JPEG, längste Seite höchstens 3000 Pixel, im Querformat 4000). Es bleibt bearbeitbar, auch wenn ein Foto in der Mediathek gelöscht wird.
+  (JPEG, längste Seite höchstens 3000 Pixel, in den randlosen Formaten 4000). Es bleibt bearbeitbar, auch wenn ein Foto in der Mediathek gelöscht wird.
 - Ortsnamen liefert der Kartendienst von Apple; ohne Internet werden sie beim nächsten Öffnen des Fotobuchs nachgetragen.
 - `Sources/PageLayout.swift` enthält alle Maße der Seite.
 - `project.yml` – Projektbeschreibung für XcodeGen (das Xcode-Projekt wird beim Bauen erzeugt)
@@ -68,6 +72,7 @@ Datenschutzerklärung: [DATENSCHUTZ.md](DATENSCHUTZ.md)
 
 | Version | Änderungen |
 |---|---|
+| 1.4.0 | Neue Vorlage „Hochformat randlos“ (Auswahl auf dem iPad) |
 | 1.3.0 | Abgleich der Fotobücher zwischen iPhone und iPad über iCloud |
 | 1.2.0 | iPhone-Fassung für Fotodokumentation unterwegs, mit Kamera und Mehrfachauswahl |
 | 1.1.0 | Querformat: Fotos so groß wie möglich, Infozeile auf dem Foto, kein Kommentar |
