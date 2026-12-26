@@ -1,0 +1,98 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "DE40FD60-51AB-44E4-B716-A66A4DC4C595.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "49-iphone-startseite_0_2EB72CBA-967E-4187-8934-225B393076D4.png",
+        "timestamp" : 1798310396.697
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "753D8A60-909C-41DA-9196-305E5E5C5C50.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "48-iphone-pdf_0_C2CED406-611A-4A6F-A079-3E036147C42A.png",
+        "timestamp" : 1798310388.246
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "4D51AE7A-F919-40A4-A1E9-111B9A2A810A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "47-iphone-uebersicht_0_7DAD19B2-D75E-48EE-82A2-E82E6A1868FB.png",
+        "timestamp" : 1798310377.331
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "277A2001-C42B-4724-A6C2-167E1B16D088.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "46-iphone-gewischt_0_84974C45-275E-482F-BDAD-9CA79E7FF866.png",
+        "timestamp" : 1798310373.385
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "37D187F4-27F8-41BE-ACF5-98D634B74D44.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "45-iphone-gewaehlt_0_AF0B16CE-82A5-4C34-96E0-A00A9C00E195.png",
+        "timestamp" : 1798310369.44
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "DBA455B4-B627-40D6-8065-9453EA854CEA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "44-iphone-mediathek_0_28F7EDDB-AB9B-43FF-8255-106EACFB5797.png",
+        "timestamp" : 1798310340.315
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "EE0400B2-6214-4638-ABA5-2400AF10981B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "43-iphone-aufnahme_0_09937147-CE3B-419B-91C5-A2ABA111F34B.png",
+        "timestamp" : 1798310329.191
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "3D480A91-03C0-4529-8B00-5F242C80D3C4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "42-iphone-tastatur_0_08C5FF93-15ED-4200-8E64-9867E5124DD9.png",
+        "timestamp" : 1798310326.49
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "0FBE5782-A645-4F20-9C2B-02FCD2119A6B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "41-iphone-standort_0_49D4B4F9-796E-4865-9D12-71F5641FD017.png",
+        "timestamp" : 1798310312.604
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "F1EA36C3-9427-4BE2-A4F1-758B90F85AF8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "40-iphone-neu_0_785B30EE-1965-40A8-87E3-8FEE71FEF024.png",
+        "timestamp" : 1798310293.586
+      }
+    ],
+    "testIdentifier" : "PhotobookUITests/testPhone()",
+    "testIdentifierURL" : "test://com.apple.xcode/Photobook/PhotobookUITests/PhotobookUITests/testPhone"
+  }
+]

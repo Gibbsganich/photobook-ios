@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "6D20548A-696D-426D-8845-C6C904C3922D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "50-abgleich-ipad_0_39906F82-7B00-4FC6-9F95-E89F0B879D47.png",
+        "timestamp" : 1798309968.25
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "8EC94FE0-0A1C-47E0-AC4D-7D3F532809AF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "format-Hochformat_0_51F276A7-7382-4D8E-8E05-2F00183B0DC8.png",
+        "timestamp" : 1798309946.421
+      }
+    ],
+    "testIdentifier" : "PhotobookUITests/testSyncSend()",
+    "testIdentifierURL" : "test://com.apple.xcode/Photobook/PhotobookUITests/PhotobookUITests/testSyncSend"
+  }
+]

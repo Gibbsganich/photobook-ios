@@ -1,0 +1,44 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "63852144-8946-44A7-ACF6-164EA661B2DD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "23-geloescht_0_AD54D7BE-1A6F-425E-9CAE-3BCFE58C142E.png",
+        "timestamp" : 1798309641.689
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "E530D6E4-CBDF-4590-BA61-ED53BEB88C87.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "22-hochkant_0_FA20FFF5-235F-4DBC-9D5C-36842B7698E4.png",
+        "timestamp" : 1798309631.227
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "97F2F7AB-8E6C-400E-94A8-4A0CF71054EB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "21-seite-loeschen_0_ACF29EEB-7C91-4392-815B-4D14F904D7EF.png",
+        "timestamp" : 1798309623.704
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "DD33B2ED-FB4A-4BB8-AAF9-46E87469E645.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "20-startseite_0_592E5C1A-FCC7-4237-8AFD-A5A9567E5B8A.png",
+        "timestamp" : 1798309613.501
+      }
+    ],
+    "testIdentifier" : "PhotobookUITests/testReopenBook()",
+    "testIdentifierURL" : "test://com.apple.xcode/Photobook/PhotobookUITests/PhotobookUITests/testReopenBook"
+  }
+]

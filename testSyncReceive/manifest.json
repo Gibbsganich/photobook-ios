@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "79A17FD3-817B-45E0-8455-AE0E6BFFF3C4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "53-abgleich-menue_0_5F852511-A8A9-4AF3-AE98-8BCFA60036E5.png",
+        "timestamp" : 1798310452.655
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "71328634-77C8-46C4-B8C9-23069D561295.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "52-abgleich-iphone-text_0_8AE2FDEA-D229-4C77-A678-5ACCCE11CC15.png",
+        "timestamp" : 1798310443.866
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "4A3B4097-8224-421A-AED1-181B6F083061.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "51-abgleich-iphone_0_DD7CE85B-F992-4790-A014-772CC1780FA9.png",
+        "timestamp" : 1798310428.803
+      }
+    ],
+    "testIdentifier" : "PhotobookUITests/testSyncReceive()",
+    "testIdentifierURL" : "test://com.apple.xcode/Photobook/PhotobookUITests/PhotobookUITests/testSyncReceive"
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "8D31303E-E1E6-487E-9568-D34051D1212A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "63-randlos-titel-hoch_0_57C4382F-81FA-4B0C-82C6-3A44F8AFAC9C.png",
+        "timestamp" : 1798309903.86
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "31591C93-4361-4FE0-B0CA-4CC668A6D511.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "format-Hochformat randlos_0_715601FC-E433-465E-AF25-371947C68355.png",
+        "timestamp" : 1798309892.15
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "0C788FF3-6A1C-42AC-A220-87CDEF356F29.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "62-randlos-pdf_0_8BFF4F05-E716-466F-AC9A-D042BA56C3B4.png",
+        "timestamp" : 1798309881.923
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "34AD0C49-7C1F-42AD-BF23-3C842443826C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "61-randlos-foto0_0_835304C8-C008-4262-BD0D-AF77870F136F.png",
+        "timestamp" : 1798309874.338
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "5F942F37-B4D3-424F-8BA5-DE67CC8C0D71.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "61-randlos-foto2_0_10EA17CC-CC5C-49D1-AF83-05D4F7BC76BD.png",
+        "timestamp" : 1798309857.723
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "EE04049A-8FC7-4FF0-A0C0-2D1EE174833D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "61-randlos-foto1_0_869D2E9F-7DB7-4FF1-87DF-63F272984CB9.png",
+        "timestamp" : 1798309840.831
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "440B8047-369D-466B-B621-BCDDD99D3DB8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "61-randlos-foto3_0_DFE663FB-6EDE-408E-BEED-F59E7122BAE5.png",
+        "timestamp" : 1798309823.903
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "86172388-6E29-4A31-8B51-097A0B320B3A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "60-randlos-leer_0_FFC2A84F-BE29-44DD-9FD1-764FF802D256.png",
+        "timestamp" : 1798309803.433
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "18F74434-2C03-498D-9B5E-6F31D1548172.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "format-Hochformat randlos_0_BD303440-9E89-46D4-8459-9BFB35C6933A.png",
+        "timestamp" : 1798309795.906
+      }
+    ],
+    "testIdentifier" : "PhotobookUITests/testFullBook()",
+    "testIdentifierURL" : "test://com.apple.xcode/Photobook/PhotobookUITests/PhotobookUITests/testFullBook"
+  }
+]
